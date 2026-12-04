@@ -92,6 +92,31 @@ test("LabFlow API end-to-end", async (t) => {
     const page = await fetch(`${server.baseUrl}/`);
     assert.equal(page.status, 200);
     assert.match(await page.text(), /LabFlow/);
+    const devicePage = await fetch(`${server.baseUrl}/device.html`);
+    assert.equal(devicePage.status, 200);
+    assert.match(await devicePage.text(), /device\.js/);
+    const adminPage = await fetch(`${server.baseUrl}/admin.html`);
+    assert.equal(adminPage.status, 200);
+    const adminMarkup = await adminPage.text();
+    assert.match(adminMarkup, /admin\.js/);
+    assert.match(adminMarkup, /用户与权限/);
+    const teacherPage = await fetch(`${server.baseUrl}/teacher.html`);
+    const teacherMarkup = await teacherPage.text();
+    assert.match(teacherMarkup, /id="teacherQrDialog"/);
+    assert.match(teacherMarkup, /workspace-151/);
+    const teacherScript = await fetch(`${server.baseUrl}/teacher.js`);
+    const teacherSource = await teacherScript.text();
+    assert.match(teacherSource, /data-action="qr"/);
+    assert.doesNotMatch(teacherSource, /href="\/api\/devices\/\$\{encodeURIComponent\(device\.id\)\}\/qr\.svg"/);
+    const aboutPage = await fetch(`${server.baseUrl}/about.html`);
+    assert.equal(aboutPage.status, 200);
+    assert.match(await aboutPage.text(), /about\.js/);
+    const loginPage = await fetch(`${server.baseUrl}/login.html`);
+    assert.match(await loginPage.text(), /value="admin"/);
+    const uiScript = await fetch(`${server.baseUrl}/ui.js`);
+    const uiSource = await uiScript.text();
+    assert.match(uiSource, /class="account-action account-about" href="about\.html"/);
+    assert.doesNotMatch(uiSource, /class="account-action account-about" href="index\.html"/);
     const csp = page.headers.get("content-security-policy");
     assert.match(csp, /default-src 'self'/);
   });
@@ -101,6 +126,23 @@ test("LabFlow API end-to-end", async (t) => {
     assert.equal(result.status, 200);
     assert.equal(result.data.devices.length, 5);
     assert.equal(result.data.devices.find((device) => device.name === "焊台").status, "maintenance");
+    const codes = result.data.devices.map((device) => device.code);
+    assert.ok(codes.every((code) => /^LF-[2-9A-HJ-NP-Z]{6}$/.test(code)));
+    const byCode = await anonymous.request(`/api/public/devices/code/${codes[0]}`);
+    assert.equal(byCode.status, 200);
+    assert.equal(byCode.data.device.id, result.data.devices[0].id);
+    const unknownCode = await anonymous.request("/api/public/devices/code/LF-ZZZZZZ");
+    assert.equal(unknownCode.status, 404);
+  });
+
+  await t.test("device QR endpoint serves the booking deep link as SVG", async () => {
+    const qr = await anonymous.request("/api/devices/1/qr.svg");
+    assert.equal(qr.status, 200);
+    assert.match(qr.headers.get("content-type"), /image\/svg\+xml/);
+    assert.match(qr.data, /<svg/);
+    assert.match(qr.data, /device\.html\?device=1/);
+    const missing = await anonymous.request("/api/devices/999/qr.svg");
+    assert.equal(missing.status, 404);
   });
 
   await t.test("authentication rejects bad credentials and protects private routes", async () => {
@@ -251,6 +293,7 @@ test("LabFlow API end-to-end", async (t) => {
     });
     assert.equal(created.status, 201);
     newDeviceId = created.data.device.id;
+    assert.match(created.data.device.code, /^LF-/);
 
     const booking = await student.request("/api/reservations", {
       method: "POST",
@@ -324,6 +367,234 @@ test("LabFlow API end-to-end", async (t) => {
     runReminderScan(server.db, server.config);
     const notifications = await student.request("/api/notifications?limit=100");
     assert.ok(notifications.data.items.some((item) => item.type === "reservation_reminder"));
+  });
+
+  await t.test("profile center edits the account but refuses protected fields", async () => {
+    const me = await student.request("/api/me");
+    assert.equal(me.status, 200);
+    assert.equal(me.data.user.username, "student");
+    assert.match(me.data.session.id, /^[0-9a-f]{16}$/);
+    assert.equal(me.data.session.token, undefined);
+
+    const escalated = await student.request("/api/me", { method: "PATCH", body: { role: "admin" } });
+    assert.equal(escalated.status, 400);
+    assert.equal(escalated.data.error.code, "PROTECTED_FIELD");
+
+    const renamed = await student.request("/api/me", {
+      method: "PATCH",
+      body: { displayName: "陈同学（测试）", email: "student@example.edu.cn" }
+    });
+    assert.equal(renamed.status, 200);
+    assert.equal(renamed.data.user.displayName, "陈同学（测试）");
+    assert.equal(renamed.data.user.role, "student");
+
+    const restored = await student.request("/api/me", {
+      method: "PATCH",
+      body: { displayName: "陈同学", email: null }
+    });
+    assert.equal(restored.status, 200);
+    assert.equal(restored.data.user.displayName, "陈同学");
+  });
+
+  await t.test("password change keeps the current session and revokes the others", async () => {
+    const laptop = createClient(server.baseUrl);
+    const phone = createClient(server.baseUrl);
+    await laptop.login("student2", "Student2@2026");
+    await phone.login("student2", "Student2@2026");
+
+    const sessions = await laptop.request("/api/me/sessions");
+    assert.equal(sessions.status, 200);
+    assert.ok(sessions.data.items.length >= 2);
+    assert.equal(sessions.data.items.filter((item) => item.current).length, 1);
+
+    const wrong = await laptop.request("/api/me/password", {
+      method: "POST",
+      body: { currentPassword: "not-the-password", newPassword: "FreshPass@2026" }
+    });
+    assert.equal(wrong.status, 400);
+    assert.equal(wrong.data.error.code, "INVALID_CURRENT_PASSWORD");
+
+    const changed = await laptop.request("/api/me/password", {
+      method: "POST",
+      body: { currentPassword: "Student2@2026", newPassword: "FreshPass@2026" }
+    });
+    assert.equal(changed.status, 200);
+    assert.ok(changed.data.revokedSessions >= 1);
+
+    const keptAlive = await laptop.request("/api/me");
+    assert.equal(keptAlive.status, 200);
+    const revoked = await phone.request("/api/me");
+    assert.equal(revoked.status, 401);
+
+    const relogin = createClient(server.baseUrl);
+    await relogin.login("student2", "FreshPass@2026");
+    const others = await relogin.request("/api/me/sessions");
+    const stale = others.data.items.find((item) => !item.current);
+    if (stale) {
+      const dropped = await relogin.request(`/api/me/sessions/${stale.id}`, { method: "DELETE" });
+      assert.equal(dropped.status, 200);
+    }
+    const selfDrop = await relogin.request(
+      `/api/me/sessions/${others.data.items.find((item) => item.current).id}`,
+      { method: "DELETE" }
+    );
+    assert.equal(selfDrop.status, 409);
+    assert.equal(selfDrop.data.error.code, "CANNOT_REVOKE_CURRENT");
+  });
+
+  await t.test("device photos are stored, served publicly and removable", async () => {
+    const denied = await student.request("/api/devices/1/image", {
+      method: "POST",
+      body: { data: PNG_DATA_URL }
+    });
+    assert.equal(denied.status, 403);
+
+    const tooBig = await teacher.request("/api/devices/1/image", {
+      method: "POST",
+      body: { data: `data:image/png;base64,${"A".repeat(3 * 1024 * 1024)}` }
+    });
+    assert.equal(tooBig.status, 400);
+
+    const uploaded = await teacher.request("/api/devices/1/image", {
+      method: "POST",
+      body: { data: PNG_DATA_URL }
+    });
+    assert.equal(uploaded.status, 200, JSON.stringify(uploaded.data));
+    assert.equal(uploaded.data.device.imageUrl, "/api/devices/1/image");
+
+    const anonymousImage = await fetch(`${server.baseUrl}/api/devices/1/image`);
+    assert.equal(anonymousImage.status, 200);
+    assert.equal(anonymousImage.headers.get("content-type"), "image/png");
+
+    const listing = await anonymous.request("/api/public/devices");
+    const first = listing.data.devices.find((device) => device.id === 1);
+    assert.equal(first.imageUrl, "/api/devices/1/image");
+
+    const cleared = await teacher.request("/api/devices/1/image", { method: "DELETE" });
+    assert.equal(cleared.status, 200);
+    const gone = await fetch(`${server.baseUrl}/api/devices/1/image`);
+    assert.equal(gone.status, 404);
+  });
+
+  await t.test("device model is searchable and copied into reservations", async () => {
+    const updated = await teacher.request("/api/devices/1", {
+      method: "PATCH",
+      body: { model: "DS-1054Z" }
+    });
+    assert.equal(updated.status, 200);
+    assert.equal(updated.data.device.model, "DS-1054Z");
+
+    const found = await student.request("/api/devices?q=DS-1054Z");
+    assert.equal(found.data.total, 1);
+    assert.equal(found.data.items[0].name, "数字示波器");
+
+    const created = await student.request("/api/reservations", {
+      method: "POST",
+      body: { deviceId: 5, date: addDays(dateKey(), 2), start: "09:00", end: "10:00" }
+    });
+    assert.equal(created.status, 201);
+    assert.equal(created.data.reservation.deviceModel, "DM-3058E");
+  });
+
+  await t.test("check-in opens before the slot and returning frees the device", async () => {
+    const created = await student.request("/api/reservations", {
+      method: "POST",
+      body: { deviceId: 5, date: addDays(dateKey(), 3), start: "09:00", end: "10:00" }
+    });
+    assert.equal(created.status, 201);
+    const id = created.data.reservation.id;
+    await teacher.request(`/api/reservations/${id}/review`, {
+      method: "POST",
+      body: { decision: "approved" }
+    });
+
+    const early = await student.request(`/api/reservations/${id}/checkin`, { method: "POST" });
+    assert.equal(early.status, 409);
+    assert.equal(early.data.error.code, "CHECKIN_NOT_OPEN");
+
+    const now = Date.now();
+    const pad = (value) => String(value).padStart(2, "0");
+    const startParts = localParts(now - 5 * 60_000, server.config.utcOffsetMinutes);
+    const endParts = localParts(now + 55 * 60_000, server.config.utcOffsetMinutes);
+    const localDate = `${startParts.year}-${pad(startParts.month)}-${pad(startParts.day)}`;
+    server.db.prepare("UPDATE reservations SET date = ?, start_time = ?, end_time = ? WHERE id = ?")
+      .run(localDate, `${pad(startParts.hour)}:${pad(startParts.minute)}`, `${pad(endParts.hour)}:${pad(endParts.minute)}`, id);
+
+    const ready = await student.request(`/api/reservations/${id}`);
+    assert.equal(ready.data.reservation.canCheckIn, true);
+
+    const checked = await student.request(`/api/reservations/${id}/checkin`, { method: "POST" });
+    assert.equal(checked.status, 200, JSON.stringify(checked.data));
+    assert.equal(checked.data.reservation.status, "checked_in");
+    assert.ok(checked.data.reservation.checkedInAt);
+
+    const occupied = await student.request("/api/devices/5");
+    assert.equal(occupied.data.device.status, "reserved");
+
+    const duplicate = await student.request(`/api/reservations/${id}/checkin`, { method: "POST" });
+    assert.equal(duplicate.status, 409);
+    assert.equal(duplicate.data.error.code, "ALREADY_CHECKED_IN");
+
+    const returned = await student.request(`/api/reservations/${id}/return`, { method: "POST" });
+    assert.equal(returned.status, 200);
+    assert.equal(returned.data.reservation.status, "completed");
+
+    const freed = await student.request("/api/devices/5");
+    assert.equal(freed.data.device.status, "available");
+  });
+
+  await t.test("missed bookings become no-shows and the limit blocks new requests", async () => {
+    const created = await student.request("/api/reservations", {
+      method: "POST",
+      body: { deviceId: 4, date: addDays(dateKey(), 4), start: "14:00", end: "15:00" }
+    });
+    assert.equal(created.status, 201);
+    const id = created.data.reservation.id;
+    await teacher.request(`/api/reservations/${id}/review`, {
+      method: "POST",
+      body: { decision: "approved" }
+    });
+
+    const now = Date.now();
+    const pad = (value) => String(value).padStart(2, "0");
+    const startParts = localParts(now - 3 * 60 * 60_000, server.config.utcOffsetMinutes);
+    const endParts = localParts(now - 2 * 60 * 60_000, server.config.utcOffsetMinutes);
+    const localDate = `${startParts.year}-${pad(startParts.month)}-${pad(startParts.day)}`;
+    server.db.prepare("UPDATE reservations SET date = ?, start_time = ?, end_time = ? WHERE id = ?")
+      .run(localDate, `${pad(startParts.hour)}:${pad(startParts.minute)}`, `${pad(endParts.hour)}:${pad(endParts.minute)}`, id);
+
+    const marked = await teacher.request(`/api/reservations/${id}/no-show`, { method: "POST" });
+    assert.equal(marked.status, 200, JSON.stringify(marked.data));
+    assert.equal(marked.data.reservation.status, "no_show");
+
+    const list = await student.request("/api/reservations?pageSize=200");
+    assert.equal(list.data.summary.no_show, 1);
+    assert.equal(list.data.noShow.count, 1);
+    assert.equal(list.data.noShow.blocked, false);
+
+    const notification = await student.request("/api/notifications?limit=100");
+    assert.ok(notification.data.items.some((item) => item.type === "reservation_no_show"));
+
+    // Fill the window up to the configured limit, then expect a hard block.
+    const insert = server.db.prepare(`
+      INSERT INTO reservations
+        (id, student_id, device_id, device_name_snapshot, device_model_snapshot, date, start_time, end_time,
+         status, reject_reason, reviewed_by, reviewed_at, reminder_sent, created_at, updated_at)
+      VALUES (?, 1, 4, '信号发生器', '', ?, '08:00', '09:00', 'no_show', NULL, NULL, NULL, 0, ?, ?)
+    `);
+    for (let index = 0; index < server.config.noShowLimit; index += 1) {
+      insert.run(`no-show-fixture-${index}`, addDays(dateKey(), -1), "2026-01-01 08:00:00", "2026-01-01 08:00:00");
+    }
+    const blocked = await student.request("/api/reservations", {
+      method: "POST",
+      body: { deviceId: 4, date: addDays(dateKey(), 5), start: "09:00", end: "10:00" }
+    });
+    assert.equal(blocked.status, 409);
+    assert.equal(blocked.data.error.code, "NO_SHOW_LIMIT");
+
+    for (let index = 0; index < server.config.noShowLimit; index += 1) {
+      server.db.prepare("DELETE FROM reservations WHERE id = ?").run(`no-show-fixture-${index}`);
+    }
   });
 
   await t.test("notifications can be marked read and logout invalidates the session", async () => {

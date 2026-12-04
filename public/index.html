@@ -2,179 +2,110 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="LabFlow 福州大学实验设备预约与管理前端演示">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LabFlow 实验设备查询、预约与管理体验">
 <title>LabFlow · 让实验有序发生</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fzu-lake.jpg" as="image">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="home.css?v=workspace-151">
+<script defer src="data.js?v=workspace-151"></script>
+<script defer src="home.js?v=workspace-151"></script>
 </head>
-<body class="home-body">
-<a class="skip-link" href="#story">跳到主要内容</a>
-<div class="scroll-progress" aria-hidden="true">
-</div>
-<header class="home-header">
-<a class="home-logo" href="#top">Lab<span>Flow</span>
-<small>福大实验室管理体验版</small>
-</a>
-<nav aria-label="主导航">
-<a href="#story">理念</a>
-<a href="#equipment">设备</a>
-<a href="#process">预约流程</a>
-<a href="#campus">校园</a>
+<body class="home-body" id="top">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header" id="header">
+<div class="wrap header-inner">
+<a class="brand" href="#top">Lab<span>Flow</span><small>实验设备管理体验版</small></a>
+<button class="outline menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navigation" hidden>菜单</button>
+<nav class="navigation" id="navigation" aria-label="主导航">
+<div class="nav-links"><a href="#equipment">设备目录</a><a href="#scan">扫码指南</a><a href="#process">预约流程</a><a href="#campus">校园</a></div>
+<div class="actions"><a href="login.html?role=student">学生入口 ↗</a><a class="outline" href="login.html?role=teacher">教师入口 ↗</a></div>
 </nav>
-<a class="header-entry" href="login.html">进入工作台 ↗</a>
+</div>
 </header>
-<main id="top">
-<section class="home-hero">
-<div class="hero-image-layer" aria-hidden="true">
+<main id="main" tabindex="-1">
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<p class="eyebrow">福州大学 · 实验设备管理体验版</p>
+<h1>让实验，<br>有序发生。</h1>
+<p class="hero-description">扫码或输入设备贴纸上的编号，确认设备位置和当前状态，再选择实验时段。</p>
+<form id="lookup" class="panel lookup" action="device.html" method="get">
+<h2>按设备编号查询</h2>
+<label for="deviceLookup">设备预约编号</label>
+<div class="lookup-controls">
+<input id="deviceLookup" name="code" placeholder="LF-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-describedby="lookupHelp lookupError">
+<p class="hint" id="lookupHelp">输入贴纸上的 LF- 加 6 位字母或数字。</p>
+<p id="lookupError" class="form-error" hidden></p>
+<button class="primary">查询设备</button>
 </div>
-<div class="hero-vignette" aria-hidden="true">
+<div class="actions"><a href="#equipment">浏览设备目录 ↓</a><a href="#scan">已扫描二维码？会直接打开设备详情。</a></div>
+</form>
+<div class="actions hero-roles"><a class="outline" href="login.html?role=student">学生工作台 ↗</a><a class="outline" href="login.html?role=teacher">教师工作台 ↗</a></div>
+<p class="hint">独立演示项目 · 非福州大学官方系统</p>
+<noscript><p>编号可以提交，设备详情和实时目录需要 JavaScript。<a href="device.html">打开公开查询页</a>。</p></noscript>
 </div>
-<div class="hero-inner">
-<p class="hero-context">福州大学 · 实验设备管理体验版</p>
-<h1>
-<span>让实验，</span>
-<span>有序发生。</span>
-</h1>
-<p class="hero-description">为每一次探索，留出恰好的时间与空间。<br>从设备查询到预约审核，让实验准备更清晰。</p>
-<a class="hero-entry" href="login.html">进入 LabFlow ↗</a>
+<figure class="hero-photo">
+<picture><source media="(max-width: 767px)" type="image/webp" srcset="assets/fzu-lake-768.webp"><source type="image/webp" srcset="assets/fzu-lake.webp"><img src="assets/fzu-lake.jpg" alt="福州大学人工湖与湖畔校园建筑" fetchpriority="high"></picture>
+<figcaption><a href="https://commons.wikimedia.org/wiki/File:Artificial_Lake_in_Fuzhou_University.jpg">福州大学人工湖 · FradonStar</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>（裁切/转码）</figcaption>
+</figure>
+</div></section>
+<section id="equipment" class="section surface"><div class="wrap">
+<h2>找到适合本次实验的设备</h2>
+<p class="intro">查看实验室服务器中的设备及当前状态。预约时段以系统校验为准。</p>
+<div class="filters">
+<div><label for="equipmentQuery">搜索设备目录</label><div class="search-field"><input type="search" id="equipmentQuery" placeholder="名称、位置、类型或设备编号" autocomplete="off"><button class="outline" id="clearSearch" type="button" hidden>清除</button></div></div>
+<div><label for="statusFilter">设备状态</label><select id="statusFilter"><option value="">全部状态</option><option value="available">空闲</option><option value="reserved">使用中</option><option value="maintenance">维修中</option></select></div>
 </div>
-<div class="hero-bottom">
-<span>福州大学校园影像 · 摄影：FradonStar（CC BY-SA 4.0）</span>
-<a href="#story">向下探索 ↓</a>
-<span>全栈演示 · 非官方业务系统</span>
-</div>
-</section>
-<section id="story" class="story-section">
-<div class="story-index">把实验准备<br>交给清晰的流程</div>
-<div class="story-content">
-<h2>实验的价值，<br>
-<span class="text-mask">从准备开始。</span>
-</h2>
-<div class="story-bottom">
-<p>设备在哪里、何时可用、申请到了哪一步——这些问题应当有直观的答案。</p>
-<p>LabFlow 将查找、预约、审批和报修串成一条可追踪的路径。学生少等待，教师更从容。</p>
-</div>
-</div>
-</section>
-<section id="equipment" class="equipment-section">
-<div class="equipment-heading">
-<h2>每台设备，<br>都值得被妥善安排。</h2>
-<p>设备目录直接读取实验室服务器。教师在管理工作台新增、编辑或删除后，这里会同步变化。</p>
-</div>
-<div class="equipment-stage">
-<div class="equipment-visual">
-<div class="equipment-orbit orbit-one">
-</div>
-<div class="equipment-orbit orbit-two">
-</div>
-<svg class="equipment-svg" viewBox="0 0 500 360" role="img" aria-label="实验仪器线稿">
-<rect x="75" y="55" width="350" height="235" rx="18"/>
-<rect x="99" y="82" width="302" height="145" rx="7"/>
-<path d="M112 174h42l22-55 29 85 34-69 27 39h43l25-34 23 34h31M176 260h148M215 290v28h70M180 318h140"/>
-<circle cx="355" cy="260" r="10"/>
-</svg>
-<span>LAB / INVENTORY</span>
-</div>
-<div class="equipment-info">
-<div class="equipment-count">
-<span id="equipmentCurrent">01</span>
-<span> / </span>
-<span id="equipmentTotal">05</span>
-</div>
-<div id="equipmentDisplay" aria-live="polite">
-</div>
-<div class="equipment-controls">
-<button id="equipmentPrev" type="button" aria-label="上一台设备">←</button>
-<button id="equipmentNext" type="button" aria-label="下一台设备">→</button>
-</div>
-</div>
-</div>
-<div class="equipment-ticker" id="equipmentTicker" aria-label="设备目录">
-</div>
-</section>
-<section id="process" class="process-section">
-<div class="process-head">
-<p>一次完整的使用，从这里展开</p>
+<div class="results"><p id="equipmentResult" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">正在读取设备目录…</p><time id="updated" hidden></time></div>
+<ul id="equipmentList" aria-busy="true" aria-label="设备列表"></ul>
+<div class="actions"><button class="outline" id="resetFilters" hidden>清除筛选</button><button class="outline" id="equipmentRetry" hidden>重新加载设备</button><button class="outline" id="showMore" hidden>显示更多设备 ↓</button></div>
+</div></section>
+<section id="scan" class="section"><div class="wrap">
+<h2>设备就在眼前？从贴纸开始。</h2>
+<p class="intro">使用手机相机或系统扫码工具打开标签上的二维码；无法扫码时，输入同一贴纸的预约编号。</p>
+<div class="scan-grid">
+<figure class="panel sticker"><img src="assets/scan-guide.svg" width="360" height="240" loading="lazy" alt="设备标签示意：二维码下方印有 LF 预约编号；示意图不可扫描"></figure>
+<div><ol class="scan-steps">
+<li class="panel"><strong>扫二维码或输编号</strong><span>用手机相机读取设备贴纸。</span></li>
+<li class="panel"><strong>核对设备</strong><span>确认设备名称、位置与状态。</span></li>
+<li class="panel"><strong>学生登录后选择时段</strong><span>回到同一设备，再提交预约申请。</span></li>
+</ol>
+<div class="actions"><a class="primary" id="focusLookup" href="#top">输入设备编号 ↑</a><a href="device.html">打开公开查询页 ↗</a></div>
+</div></div></div></section>
+<section id="process" class="section dark"><div class="wrap">
 <h2>预约不是一张表单。<br>它是一段有回应的流程。</h2>
-</div>
-<div class="process-scroll">
-<div class="process-sticky">
-<div class="process-steps">
-<article class="process-step active" data-step="0">
-<span>01</span>
-<h3>查询设备</h3>
-<p>按名称或实验室位置寻找所需设备。</p>
-</article>
-<article class="process-step" data-step="1">
-<span>02</span>
-<h3>确认状态</h3>
-<p>查看设备用途、位置与当前可用情况。</p>
-</article>
-<article class="process-step" data-step="2">
-<span>03</span>
-<h3>安排时间</h3>
-<p>选择日期和时段，系统检查预约冲突。</p>
-</article>
-<article class="process-step" data-step="3">
-<span>04</span>
-<h3>提交申请</h3>
-<p>申请进入待审核列表，学生可随时查看。</p>
-</article>
-<article class="process-step" data-step="4">
-<span>05</span>
-<h3>教师审核</h3>
-<p>教师通过或拒绝，状态同步到预约记录。</p>
-</article>
-</div>
-<div class="process-preview">
-<div class="preview-top">
-<span>LabFlow / 预约路径</span>
-<span id="processFraction">01 / 05</span>
-</div>
-<div class="preview-center">
-<div id="processGlyph" aria-hidden="true">01</div>
-<strong id="processTitle">找到所需设备</strong>
-<p id="processDescription">从设备名称或实验室位置开始搜索。</p>
-</div>
-<div class="preview-bottom">
-<span id="processStatus">设备目录</span>
-<span>演示流程</span>
+<p class="intro">流程示意 · 非实时操作</p>
+<div class="process-grid">
+<ol class="process-steps" id="processSteps">
+<li><div class="step" data-example="LF-XXXXXX"><strong>查询设备</strong><span>扫贴纸、输编号或目录搜索。</span><small>设备编号示意 · LF-XXXXXX</small></div></li>
+<li><div class="step" data-example="实验室位置 · 当前状态"><strong>确认状态</strong><span>核对用途、位置与当前状态。</span><small>实验室位置 · 当前状态示意</small></div></li>
+<li><div class="step" data-example="09:00–10:30 · 时段待校验"><strong>安排时间</strong><span>选择日期与时段，系统检查冲突。</span><small>09:00–10:30 · 时段待校验</small></div></li>
+<li><div class="step" data-example="待审核"><strong>提交申请</strong><span>申请进入待审核列表，可在记录中追踪。</span><small>待审核</small></div></li>
+<li><div class="step" data-example="已通过 / 已拒绝"><strong>教师审核</strong><span>在预约记录与通知中查看审核结果。</span><small>已通过 / 已拒绝（示意）</small></div></li>
+</ol>
+<div class="panel preview" id="processPreview" hidden>
+<div class="preview-top"><span>流程示意 · 非实时操作</span><span id="previewNumber"></span></div>
+<div class="preview-example" id="previewExample"></div>
+<div id="previewCopy" aria-live="polite"><h3 id="previewTitle"></h3><p id="previewDescription"></p></div>
 </div>
 </div>
-</div>
-</div>
-</section>
-<section id="campus" class="campus-section">
-<div class="campus-photo">
-<img src="assets/fzu-campus-building.jpg" alt="福州大学校园建筑影像" width="1280" height="837" loading="lazy">
-<span>福州大学校园建筑 · 摄影：Rolf Baur（公共领域）</span>
-</div>
-<div class="campus-copy">
-<p>校园与实验精神</p>
-<h2>明德至诚，<br>博学远志。</h2>
-<p>旗山校区以山水园林式的规划连接建筑、广场与绿化。这里的每一间实验室，都是把求知变成实践的起点。</p>
-<a href="https://www.fzu.edu.cn/xxgk/xbxx.htm" target="_blank" rel="noopener noreferrer">了解福州大学校训 ↗</a>
-</div>
-</section>
-<section class="closing-section">
-<p>从这里，开始下一次实验。</p>
-<h2>把时间留给发现。</h2>
-<div class="closing-actions">
-<a href="login.html?role=student">进入学生工作台 ↗</a>
-<a href="login.html?role=teacher">进入教师工作台 ↗</a>
-</div>
-<div class="closing-foot">
-<span>LabFlow / Fuzhou University inspired concept</span>
-<span>演示数据仅保存在当前浏览器 · 非福州大学官方系统</span>
-</div>
-</section>
+<div class="actions"><a href="#equipment">浏览设备目录 ↗</a><a href="login.html?role=student">进入学生工作台 ↗</a></div>
+</div></section>
+<section id="story" class="section"><div class="wrap story-layout"><div>
+<h2>实验的价值，从准备开始。</h2>
+<p class="intro">把设备查找、预约申请、审核和报修串成一条可追踪的路径。</p></div>
+<div class="story-grid"><article class="panel"><h3>查找更清晰</h3><p>设备位置与状态一目了然。</p></article><article class="panel"><h3>申请有记录</h3><p>提交后可以追踪审批结果。</p></article><article class="panel"><h3>管理有回应</h3><p>教师审核申请并处理报修。</p></article></div>
+</div></section>
+<section id="campus" class="section surface"><div class="wrap campus-grid">
+<figure><picture><source type="image/webp" srcset="assets/fzu-campus-building-640.webp 640w, assets/fzu-campus-building.webp 1280w" sizes="(max-width: 767px) 100vw, 50vw"><img src="assets/fzu-campus-building.jpg" alt="福州大学校园建筑外景" width="1280" height="839" loading="lazy" decoding="async"></picture><figcaption><a href="https://commons.wikimedia.org/wiki/File:Fuzhou_Daxue_01_(Rolf_Baur).jpg">福州大学校园建筑 · Zhou Yi · Wikimedia Commons · 公共领域</a></figcaption></figure>
+<div><p class="eyebrow">校园与实验精神</p><h2>明德至诚，博学远志。</h2><p>福州大学校训。LabFlow 以校园实验教学和设备共享为背景，展示学生申请和教师审核的协作流程。</p><p class="hint">独立演示项目 · 非福州大学官方预约平台</p><a href="https://www.fzu.edu.cn/xxgk/xbxx.htm">查看福州大学校标校训 ↗</a></div>
+</div></section>
+<section id="roles" class="section"><div class="wrap">
+<h2>从这里开始下一次实验</h2>
+<div class="role-grid"><article class="panel"><h3>学生工作台</h3><p>查找设备、预约与取消、报修、查看通知。</p><a class="primary" href="login.html?role=student">进入学生工作台 ↗</a></article><article class="panel"><h3>教师与实验室管理员</h3><p>审批、维修处理、设备管理与使用统计。</p><a class="primary" href="login.html?role=teacher">进入教师工作台 ↗</a></article><article class="panel"><h3>系统管理员</h3><p>维护用户账号、角色权限与账号启用状态。</p><a class="primary" href="login.html?role=admin">进入系统管理 ↗</a></article></div>
+</div></section>
 </main>
-<script src="data.js">
-</script>
-<script src="home.js">
-</script>
-</body>
-</html>
+<footer class="dark"><div class="wrap footer-grid"><div><strong>LabFlow · 独立演示项目</strong><p>非福州大学官方系统</p></div>
+<nav aria-label="页尾导航"><a href="#equipment">设备目录</a><a href="#scan">扫码指南</a><a href="login.html?role=student">学生工作台</a><a href="login.html?role=teacher">教师工作台</a><a href="login.html?role=admin">系统管理</a></nav><nav aria-label="资料来源"><a href="#story">项目理念</a><a href="https://commons.wikimedia.org/wiki/Category:Fuzhou_University">校园图片来源</a><a href="https://www.fzu.edu.cn/xxgk/xbxx.htm">校标校训</a><a href="#top">返回顶部 ↑</a></nav>
+</div><p class="wrap footer-note">LabFlow · 实验设备预约与管理体验版</p></footer>
+</body></html>

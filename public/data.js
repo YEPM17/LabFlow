@@ -39,7 +39,8 @@ async function api(path, options = {}) {
     error.code = payload?.error?.code || "REQUEST_FAILED";
     error.details = payload?.error?.details;
     if (response.status === 401 && redirectOn401 && !location.pathname.endsWith("login.html")) {
-      location.replace("login.html");
+      const next = encodeURIComponent(location.pathname + location.search);
+      location.replace(`login.html?next=${next}`);
     }
     throw error;
   }
@@ -47,7 +48,9 @@ async function api(path, options = {}) {
 }
 
 function roleHome(role) {
-  return role === "student" ? "student.html" : "teacher.html";
+  if (role === "student") return "student.html";
+  if (role === "admin") return "admin.html";
+  return "teacher.html";
 }
 
 async function getCurrentUser(allowedRoles = null) {
@@ -80,10 +83,12 @@ function getStatusText(status) {
     maintenance: "维修中",
     pending: "待审核",
     approved: "已通过",
+    checked_in: "使用中",
+    completed: "已完成",
     rejected: "已拒绝",
     cancelled: "已取消",
-    processing: "处理中",
-    completed: "已完成"
+    no_show: "已爽约",
+    processing: "处理中"
   };
   return labels[status] || status;
 }

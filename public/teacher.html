@@ -2,149 +2,123 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-  <title>福大 LabFlow · 教师工作台</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>教师工作台 · LabFlow</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="app.css?v=workspace-151">
+  <script src="data.js" defer></script>
+  <script src="ui.js?v=workspace-151" defer></script>
+  <script src="teacher.js?v=workspace-151" defer></script>
 </head>
-<body class="teacher-body">
-  <aside class="sidebar">
-    <a class="sidebar-logo" href="index.html"><span class="brand-seal">LF</span> LabFlow</a>
-    <p>福州大学实验室管理体验版</p>
-    <button onclick="showTeacherPage('overview')">
-      总览
-    </button>
-    <button onclick="showTeacherPage('bookings')">
-      预约审核
-    </button>
-    <button onclick="showTeacherPage('repairs')">
-      报修管理
-    </button>
-    <button onclick="showTeacherPage('equipment')">
-      设备管理
-    </button>
-    <button onclick="logout()">退出登录</button>
-  </aside>
-  <main class="teacher-main">
-    <header class="teacher-header">
-      <div class="teacher-header-top">
-        <div>
-          <div class="eyebrow dark">实验室管理工作台</div>
-          <h1>设备、预约与维修，一处掌握</h1>
-          <p>欢迎，<span id="teacherName"></span> · <span id="teacherRoleLabel">实验室管理员</span> · 数据实时保存于实验室服务器</p>
-        </div>
-        <div id="notificationMount" class="notification-mount"></div>
+<body class="work-ui teacher-body">
+<a class="skip-link" href="#workMain">跳到主要内容</a>
+<aside class="teacher-sidebar">
+  <a class="work-brand" href="index.html"><span class="work-brand-mark">LF</span><span>LabFlow<small>实验室管理工作台</small></span></a>
+  <nav id="teacherNav" class="teacher-nav" aria-label="教师工作台导航">
+    <button data-section="overview" aria-current="page" type="button" onclick="showTeacherPage('overview', this)"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#layout-dashboard"></use></svg>总览</button>
+    <button data-section="bookings" type="button" onclick="showTeacherPage('bookings', this)"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#calendar-days"></use></svg>预约审核<span id="navPending" class="nav-count" hidden></span></button>
+    <button data-section="repairs" type="button" onclick="showTeacherPage('repairs', this)"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#wrench"></use></svg>报修管理</button>
+    <button data-section="equipment" type="button" onclick="showTeacherPage('equipment', this)"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#monitor"></use></svg>设备管理</button>
+  </nav>
+</aside>
+<main id="workMain" class="teacher-shell" tabindex="-1">
+  <div class="teacher-context">
+    <span class="icon-text"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#layout-dashboard"></use></svg><b id="teacherRoleLabel">实验室管理员</b><span id="teacherName"></span></span>
+    <div class="teacher-context-actions"><div id="notificationMount"></div><div id="accountMenuMount"></div></div>
+  </div>
+  <section id="overview" class="work-section" aria-labelledby="overviewHeading">
+    <div class="section-bar"><div><h1 id="overviewHeading" tabindex="-1">实验室总览</h1><p>从待办开始，查看设备使用与近期预约情况。</p></div></div>
+    <div class="stats-grid">
+      <button type="button" class="stat-card" onclick="showTeacherPage('equipment')">
+        <span class="stat-top"><span class="icon-chip"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#monitor"></use></svg></span><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#arrow-right"></use></svg></span><span>设备总数</span><strong id="totalDevices">—</strong>
+      </button>
+      <button type="button" class="stat-card stat-priority" onclick="openPendingBookings()">
+        <span class="stat-top"><span class="icon-chip"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#calendar-days"></use></svg></span><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#arrow-right"></use></svg></span><span>待审核预约</span><strong id="pendingBookings">—</strong>
+      </button>
+      <button type="button" class="stat-card" onclick="showTeacherPage('repairs')">
+        <span class="stat-top"><span class="icon-chip"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#wrench"></use></svg></span><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#arrow-right"></use></svg></span><span>待处理报修</span><strong id="pendingRepairs">—</strong>
+      </button>
+      <div class="stat-card">
+        <span class="stat-top"><span class="icon-chip"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#check"></use></svg></span></span><span>已通过预约</span><strong id="approvedBookings">—</strong>
       </div>
-    </header>
-    <!-- 数据总览 -->
-    <section id="overview" class="teacher-section">
-      <h2>数据概览</h2>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span>设备总数</span>
-          <strong id="totalDevices">0</strong>
-        </div>
-        <div class="stat-card">
-          <span>待审核预约</span>
-          <strong id="pendingBookings">0</strong>
-        </div>
-        <div class="stat-card">
-          <span>待处理报修</span>
-          <strong id="pendingRepairs">0</strong>
-        </div>
-        <div class="stat-card">
-          <span>已通过预约</span>
-          <strong id="approvedBookings">0</strong>
-        </div>
-      </div>
-      <div class="panel">
-        <h3>预约申请审核结果统计</h3>
-        <div id="usageChart"></div>
-      </div>
-      <div class="panel weekly-panel">
-        <h3>近 7 天使用情况</h3>
+    </div>
+    <div class="analytics-grid">
+      <section class="work-panel weekly-panel">
+        <div class="panel-heading"><div><h2>近 7 天使用情况</h2><p id="peakHours" class="field-note">正在读取使用记录…</p></div></div>
         <div class="weekly-kpis">
-          <div><span>预约总量</span><strong id="weeklyReservations">0</strong></div>
-          <div><span>已批准时长</span><strong id="weeklyHours">0h</strong></div>
-          <div><span>设备利用率</span><strong id="weeklyUtilization">0%</strong></div>
+          <div><span>预约总量</span><strong id="weeklyReservations">—</strong></div>
+          <div><span>已批准时长</span><strong id="weeklyHours">—</strong></div>
+          <div><span>设备利用率</span><strong id="weeklyUtilization">—</strong></div>
         </div>
-        <p id="peakHours" class="hint">高峰时段：暂无数据</p>
-        <div id="weeklyChart" class="weekly-chart"></div>
+        <div id="weeklyChart" class="weekly-chart" aria-label="每天预约量"></div>
+      </section>
+      <section class="work-panel review-chart">
+        <div class="panel-heading"><div><h2>预约审核分布</h2><p>按申请状态汇总。</p></div></div>
+        <div id="usageChart"></div>
+      </section>
+    </div>
+  </section>
+  <section id="bookings" class="work-section" aria-labelledby="teacherBookingHeading" hidden>
+    <div class="section-bar"><div><h1 id="teacherBookingHeading" tabindex="-1">预约审核</h1><p>按状态查看申请，处理待审核时段。</p></div></div>
+    <div class="queue-bar"><div id="bookingFilters" class="rail-nav" role="group" aria-label="预约审核状态">
+      <span class="rail-indicator" aria-hidden="true"></span>
+      <button type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button type="button" data-filter="pending" aria-pressed="false">待审核 <span id="queuePending" class="queue-count"></span></button>
+      <button type="button" data-filter="active" aria-pressed="false">使用中</button>
+      <button type="button" data-filter="noshow" aria-pressed="false">爽约</button>
+      <button type="button" data-filter="handled" aria-pressed="false">已处理</button>
+    </div><p id="queueResult" class="field-note" role="status" tabindex="-1"></p><button class="button button-outline" id="queueRetry" type="button" hidden>重试加载预约</button></div>
+    <div class="table-shell"><table role="table" aria-labelledby="teacherBookingHeading">
+      <thead role="rowgroup"><tr role="row"><th scope="col">学生</th><th scope="col">设备</th><th scope="col">日期</th><th scope="col">时段</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead>
+      <tbody id="bookingTable" role="rowgroup"></tbody>
+    </table></div>
+  </section>
+  <section id="repairs" class="work-section" aria-labelledby="teacherRepairsHeading" hidden>
+    <div class="section-bar"><div><h1 id="teacherRepairsHeading" tabindex="-1">报修管理</h1><p>查看故障记录，更新维修处理状态。</p></div></div>
+    <div id="teacherRepairList" class="record-list"></div>
+  </section>
+  <section id="equipment" class="work-section" aria-labelledby="equipmentHeading" hidden>
+    <div class="section-bar"><div><h1 id="equipmentHeading" tabindex="-1">设备管理</h1><p>更新设备资料、预约编号对应状态并查看真实二维码。</p></div>
+    <button class="button button-primary" id="addDeviceTrigger" onclick="toggleAddDevice()" type="button"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#plus"></use></svg>新增设备</button></div>
+    <div class="queue-bar"><p id="equipmentResult" class="field-note" role="status" tabindex="-1"></p><button class="button button-outline" id="equipmentRetry" type="button" hidden>重试加载设备</button></div>
+    <div class="table-shell"><table role="table" aria-labelledby="equipmentHeading">
+      <thead role="rowgroup"><tr role="row"><th scope="col">设备编号</th><th scope="col">设备名称</th><th scope="col">实验室</th><th scope="col">类型</th><th scope="col">状态</th><th scope="col">管理操作</th></tr></thead>
+      <tbody id="equipmentTable" role="rowgroup"></tbody>
+    </table></div>
+  </section>
+</main>
+<dialog id="addDeviceForm" class="work-dialog" aria-labelledby="deviceFormTitle">
+  <form id="deviceEditForm" class="dialog-content" novalidate>
+    <div class="dialog-heading"><h2 id="deviceFormTitle">新增设备</h2><button class="button button-icon button-quiet" type="button" aria-label="关闭" data-close-device><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#x"></use></svg></button></div>
+    <input type="hidden" id="editingDeviceId">
+    <label>设备名称<input id="newDeviceName" placeholder="如：数字示波器" autofocus></label>
+    <label>设备型号<input id="newDeviceModel" maxlength="60" placeholder="如：DS-1102Z-E，可留空"></label>
+    <label>所在实验室<input id="newDeviceRoom" placeholder="如：实验楼 A201"></label>
+    <label>设备类型<input id="newDeviceType" maxlength="40" list="deviceTypeOptions" placeholder="如：电子测量"></label>
+    <datalist id="deviceTypeOptions"><option value="电子测量"><option value="电源设备"><option value="信号源"><option value="焊接设备"><option value="其他"></datalist>
+    <label>设备描述<textarea id="newDeviceDesc" rows="3" placeholder="设备用途说明"></textarea></label>
+    <div class="device-image-field">
+      <span class="field-label">设备图片</span>
+      <div class="device-image-row">
+        <span class="device-image-preview" id="deviceImagePreview" hidden><img id="deviceImageThumb" alt="设备图片预览"></span>
+        <div class="device-image-actions">
+          <label class="button button-outline file-button">选择图片<input type="file" id="deviceImageInput" accept="image/jpeg,image/png,image/webp" hidden></label>
+          <button type="button" class="button button-quiet" id="deviceImageClear" hidden>清除图片</button>
+          <p class="field-note">JPG / PNG / WebP，不超过 2 MB。图片会在学生端设备卡片和详情页显示。</p>
+        </div>
       </div>
-    </section>
-    <!-- 预约审核 -->
-    <section id="bookings" class="teacher-section hidden">
-      <h2>预约审核</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>学生</th>
-              <th>设备</th>
-              <th>日期</th>
-              <th>时间</th>
-              <th>状态</th>
-              <th>操作</th>
-            </tr>
-          </thead>
-          <tbody id="bookingTable"></tbody>
-        </table>
-      </div>
-    </section>
-    <!-- 报修管理 -->
-    <section id="repairs" class="teacher-section hidden">
-      <h2>设备报修管理</h2>
-      <div id="teacherRepairList"></div>
-    </section>
-    <!-- 设备管理 -->
-    <section id="equipment" class="teacher-section hidden">
-      <div class="section-heading">
-        <h2>实验室设备管理</h2>
-        <button class="primary-btn" onclick="toggleAddDevice()">
-          ＋ 新增设备
-        </button>
-      </div>
-      <div id="addDeviceForm" class="panel hidden">
-        <h3 id="deviceFormTitle">新增设备</h3>
-        <input type="hidden" id="editingDeviceId">
-        <label for="newDeviceName">设备名称</label>
-        <input id="newDeviceName" placeholder="如：数字示波器">
-        <label for="newDeviceRoom">所在实验室</label>
-        <input id="newDeviceRoom" placeholder="如：实验楼 A201">
-        <label for="newDeviceType">设备类型</label>
-        <input id="newDeviceType" maxlength="40" list="deviceTypeOptions" placeholder="如：电子测量">
-        <datalist id="deviceTypeOptions">
-          <option value="电子测量"></option><option value="电源设备"></option><option value="信号源"></option><option value="焊接设备"></option><option value="其他"></option>
-        </datalist>
-        <label for="newDeviceDesc">设备描述</label>
-        <textarea id="newDeviceDesc" rows="3"
-                  placeholder="设备用途说明"></textarea>
-        <button id="deviceSaveButton" class="primary-btn" onclick="addDevice()">
-          保存设备
-        </button>
-        <button class="outline-btn" onclick="closeDeviceForm()">取消</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>设备编号</th>
-              <th>设备名称</th>
-              <th>实验室</th>
-              <th>类型</th>
-              <th>状态</th>
-              <th>管理操作</th>
-            </tr>
-          </thead>
-          <tbody id="equipmentTable"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-  <script src="data.js"></script>
-  <script src="ui.js"></script>
-  <script src="teacher.js"></script>
+    </div>
+    <p id="deviceFormError" class="form-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button class="button button-outline" type="button" data-close-device>返回</button><button id="deviceSaveButton" class="button button-primary" type="submit">保存设备</button></div>
+  </form>
+</dialog>
+<dialog id="teacherQrDialog" class="work-dialog teacher-qr-dialog" aria-labelledby="teacherQrTitle">
+  <div class="dialog-content">
+    <div class="dialog-heading"><div><h2 id="teacherQrTitle">设备二维码</h2><p class="field-note" id="teacherQrName"></p></div><button class="button button-icon button-quiet" type="button" aria-label="关闭二维码" data-close-qr><svg class="glyph" aria-hidden="true"><use href="assets/workspace-icons.svg#x"></use></svg></button></div>
+    <div class="teacher-qr-preview"><img id="teacherQrImage" alt=""><code id="teacherQrCode"></code><p class="field-note">使用手机相机扫描后，可直接打开该设备的公开详情与预约入口。</p></div>
+    <div class="dialog-actions"><button class="button button-outline" type="button" data-close-qr>返回设备管理</button><a class="button button-primary" id="teacherQrDetail" href="#">打开设备详情</a></div>
+  </div>
+</dialog>
 </body>
 </html>
+

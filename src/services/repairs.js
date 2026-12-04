@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { ApiError, conflict, forbidden, notFound } from "../errors.js";
 import { newId } from "../ids.js";
+import { decodeImageDataUrl, safeOriginalName } from "../images.js";
 import { timestampNow } from "../time.js";
 import { integerField, oneOf, pagination, stringField } from "../validate.js";
 import { createNotification, notifyRoles } from "./notifications.js";
@@ -11,38 +12,6 @@ const REPAIR_SELECT = `
   FROM repairs r
   JOIN users u ON u.id = r.student_id
 `;
-
-const IMAGE_TYPES = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-  "image/gif": "gif"
-};
-
-function sniffImageMime(buffer) {
-  if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
-    return "image/jpeg";
-  }
-  if (buffer.length >= 8
-    && buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47
-    && buffer[4] === 0x0d && buffer[5] === 0x0a && buffer[6] === 0x1a && buffer[7] === 0x0a) {
-    return "image/png";
-  }
-  if (buffer.length >= 6 && buffer.subarray(0, 6).toString("ascii").match(/^GIF8[79]a$/)) {
-    return "image/gif";
-  }
-  if (buffer.length >= 12
-    && buffer.subarray(0, 4).toString("ascii") === "RIFF"
-    && buffer.subarray(8, 12).toString("ascii") === "WEBP") {
-    return "image/webp";
-  }
-  return null;
-}
-
-function safeOriginalName(value, fallback) {
-  if (typeof value !== "string" || !value.trim()) return fallback;
-  return path.basename(value.trim()).replace(/[^\w.\-\u4e00-\u9fa5 ]/g, "_").slice(0, 120) || fallback;
-}
 
 async function persistPhotos(photos, uploadDir, maxBytes, maxPhotos) {
   if (photos === undefined || photos === null) return [];
@@ -60,34 +29,31 @@ async function persistPhotos(photos, uploadDir, maxBytes, maxPhotos) {
       if (!photo || typeof photo !== "object") {
         throw new ApiError(400, "INVALID_PHOTO", "照片格式无效");
       }
-      const dataUrl = String(photo.data || "");
-      const match = /^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/=\r\n]+)$/.exec(dataUrl);
-      if (!match) {
-        throw new ApiError(400, "INVALID_PHOTO", `第 ${index + 1} 张照片格式无效，仅支持 JPEG、PNG、WebP、GIF`);
+      let decoded;
+      try {
+        decoded = decodeImageDataUrl(photo.data, {
+          maxBytes,
+          label: `第 ${index + 1} 张照片`
+        });
+      } catch (error) {
+        if (error.code === "INVALID_IMAGE") throw new ApiError(400, "INVALID_PHOTO", error.message);
+        if (error.code === "EMPTY_IMAGE") throw new ApiError(400, "EMPTY_PHOTO", error.message);
+        if (error.code === "IMAGE_TOO_LARGE") throw new ApiError(400, "PHOTO_TOO_LARGE", error.message);
+        if (error.code === "INVALID_IMAGE_TYPE") {
+          throw new ApiError(400, "INVALID_PHOTO_TYPE", error.message);
+        }
+        throw error;
       }
-      const declaredMime = match[1];
-      const buffer = Buffer.from(match[2].replace(/\s/g, ""), "base64");
-      if (buffer.length === 0) {
-        throw new ApiError(400, "EMPTY_PHOTO", `第 ${index + 1} 张照片内容为空`);
-      }
-      if (buffer.length > maxBytes) {
-        throw new ApiError(400, "PHOTO_TOO_LARGE", `第 ${index + 1} 张照片超过 2MB`);
-      }
-      const actualMime = sniffImageMime(buffer);
-      if (!actualMime || actualMime !== declaredMime || !IMAGE_TYPES[actualMime]) {
-        throw new ApiError(400, "INVALID_PHOTO_TYPE", `第 ${index + 1} 张照片内容与图片类型不匹配`);
-      }
-
       const id = newId();
-      const storedName = `${id}.${IMAGE_TYPES[actualMime]}`;
+      const storedName = `${id}.${decoded.extension}`;
       const targetPath = path.join(uploadDir, storedName);
-      await fs.writeFile(targetPath, buffer, { mode: 0o600, flag: "wx" });
+      await fs.writeFile(targetPath, decoded.buffer, { mode: 0o600, flag: "wx" });
       saved.push({
         id,
         storedName,
-        originalName: safeOriginalName(photo.name, `photo-${index + 1}.${IMAGE_TYPES[actualMime]}`),
-        mimeType: actualMime,
-        sizeBytes: buffer.length,
+        originalName: safeOriginalName(photo.name, `photo-${index + 1}.${decoded.extension}`),
+        mimeType: decoded.mimeType,
+        sizeBytes: decoded.buffer.length,
         targetPath
       });
     }

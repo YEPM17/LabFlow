@@ -25,11 +25,15 @@ CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
 
 CREATE TABLE IF NOT EXISTS devices (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
+  code TEXT UNIQUE,
   name TEXT NOT NULL,
+  model TEXT NOT NULL DEFAULT '',
   room TEXT NOT NULL,
   type TEXT NOT NULL DEFAULT '其他',
   status TEXT NOT NULL DEFAULT 'available' CHECK (status IN ('available', 'maintenance')),
   description TEXT NOT NULL DEFAULT '',
+  image_name TEXT,
+  image_mime TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
@@ -42,14 +46,18 @@ CREATE TABLE IF NOT EXISTS reservations (
   student_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
   device_id INTEGER REFERENCES devices(id) ON DELETE SET NULL,
   device_name_snapshot TEXT NOT NULL,
+  device_model_snapshot TEXT NOT NULL DEFAULT '',
   date TEXT NOT NULL,
   start_time TEXT NOT NULL,
   end_time TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'pending'
-    CHECK (status IN ('pending', 'approved', 'rejected', 'cancelled')),
+    CHECK (status IN ('pending', 'approved', 'checked_in', 'completed', 'rejected', 'cancelled', 'no_show')),
   reject_reason TEXT,
   reviewed_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
   reviewed_at TEXT,
+  checked_in_at TEXT,
+  returned_at TEXT,
+  no_show_marked_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
   reminder_sent INTEGER NOT NULL DEFAULT 0 CHECK (reminder_sent IN (0, 1)),
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
@@ -106,4 +114,4 @@ CREATE TABLE IF NOT EXISTS notifications (
 CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_notifications_unread ON notifications(user_id, read_at);
 
-PRAGMA user_version = 1;
+PRAGMA user_version = 3;

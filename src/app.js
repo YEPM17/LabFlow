@@ -19,6 +19,7 @@ import { serveStatic } from "./static.js";
 import { registerAuthRoutes } from "./routes/auth.js";
 import { registerDeviceRoutes } from "./routes/devices.js";
 import { registerNotificationRoutes } from "./routes/notifications.js";
+import { registerProfileRoutes } from "./routes/profile.js";
 import { registerRepairRoutes } from "./routes/repairs.js";
 import { registerReservationRoutes } from "./routes/reservations.js";
 import { registerStatsRoutes } from "./routes/stats.js";
@@ -27,6 +28,7 @@ import { registerUserRoutes } from "./routes/users.js";
 function buildRouter() {
   const router = new Router();
   registerAuthRoutes(router);
+  registerProfileRoutes(router);
   registerDeviceRoutes(router);
   registerReservationRoutes(router);
   registerRepairRoutes(router);
@@ -46,6 +48,7 @@ export function createApp(options = {}) {
   fs.mkdirSync(appConfig.uploadDir, { recursive: true });
   const router = buildRouter();
   const loginAttempts = new Map();
+  const passwordAttempts = new Map();
 
   return async function requestHandler(req, res) {
     const startedAt = process.hrtime.bigint();
@@ -128,6 +131,7 @@ export function createApp(options = {}) {
         body,
         ip: clientIp(req, appConfig.trustProxy),
         loginAttempts,
+        passwordAttempts,
         handled: false,
         json(status, payload, headers) { sendJson(res, status, payload, headers); },
         noContent(headers) { sendNoContent(res, headers); }

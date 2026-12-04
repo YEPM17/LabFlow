@@ -27,7 +27,19 @@ function resolvePublicPath(publicDir, pathname) {
     return null;
   }
   if (decoded.includes("\0")) return null;
-  const relative = decoded === "/" ? "index.html" : decoded.replace(/^\/+/, "");
+  const rootDir = path.dirname(publicDir);
+  const demoDir = path.join(rootDir, "desktop-demo");
+  if (decoded === "/" || decoded === "/index.html") {
+    return path.join(demoDir, "index.html");
+  }
+  if (decoded.startsWith("/desktop-demo/")) {
+    const demoRelative = decoded.slice("/desktop-demo/".length);
+    if (!demoRelative || demoRelative.split(/[\\/]/).some((segment) => segment.startsWith("."))) return null;
+    const demoTarget = path.resolve(demoDir, demoRelative);
+    if (!demoTarget.startsWith(`${path.resolve(demoDir)}${path.sep}`)) return null;
+    return demoTarget;
+  }
+  const relative = decoded.replace(/^\/+/, "");
   if (relative.split(/[\\/]/).some((segment) => segment.startsWith("."))) return null;
   const target = path.resolve(publicDir, relative);
   const root = path.resolve(publicDir);

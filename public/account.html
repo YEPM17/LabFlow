@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>账号设置 · LabFlow</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css?v=workspace-151">
+  <script src="data.js?v=workspace-151" defer></script>
+  <script src="ui.js?v=workspace-151" defer></script>
+  <script src="account.js?v=workspace-151" defer></script>
+</head>
+<body class="work-ui account-body">
+<a class="skip-link" href="#workMain">跳到主要内容</a>
+<header class="work-header"><div class="work-header-inner">
+  <a class="work-brand" id="accountBrand" href="#"><span class="work-brand-mark">LF</span><span>LabFlow<small>账号设置</small></span></a>
+  <div class="work-header-actions"><div id="accountMenuMount"></div></div>
+</div></header>
+<main id="workMain" class="shell account-shell" tabindex="-1" hidden>
+  <a class="button button-quiet back-action" id="backToWorkspace" href="#"><svg class="glyph" aria-hidden="true"><use href="assets/workspace-icons.svg#arrow-left"></use></svg>返回工作台</a>
+  <section class="account-hero work-panel" aria-labelledby="accountHeading">
+    <span class="account-hero-avatar" id="accountAvatar" aria-hidden="true">L</span>
+    <div>
+      <h1 id="accountHeading">账号设置</h1>
+      <p><span id="accountDisplayName">当前用户</span> · <span id="accountUsername">@labflow</span> · <span id="accountRole">用户</span></p>
+      <p class="field-note">在这里维护自己的姓名、邮箱、密码，以及查看还在登录的设备。</p>
+    </div>
+  </section>
+
+  <div class="account-grid">
+    <section class="work-panel" aria-labelledby="profileHeading">
+      <div class="panel-heading"><span class="icon-chip"><svg class="glyph" aria-hidden="true"><use href="assets/workspace-icons.svg#settings-2"></use></svg></span><div><h2 id="profileHeading">基本资料</h2><p>用户名和角色由管理员维护，这里不能修改。</p></div></div>
+      <form id="profileForm" class="account-form" novalidate>
+        <label>用户名<input id="profileUsername" disabled></label>
+        <label>姓名<input id="profileDisplayName" maxlength="60" autocomplete="name"></label>
+        <label>邮箱<input id="profileEmail" type="email" maxlength="120" autocomplete="email" placeholder="可选，用于教师联系你"></label>
+        <p id="profileError" class="form-error" role="alert" hidden></p>
+        <div class="form-action"><button class="button button-primary" type="submit" id="profileSave">保存资料</button></div>
+      </form>
+    </section>
+
+    <section class="work-panel" aria-labelledby="passwordHeading">
+      <div class="panel-heading"><span class="icon-chip"><svg class="glyph" aria-hidden="true"><use href="assets/workspace-icons.svg#hash"></use></svg></span><div><h2 id="passwordHeading">修改密码</h2><p>改完后其他设备会被自动下线，当前设备保持登录。</p></div></div>
+      <form id="passwordForm" class="account-form" novalidate>
+        <label>当前密码<input id="currentPassword" type="password" autocomplete="current-password"></label>
+        <label>新密码<input id="newPassword" type="password" autocomplete="new-password" minlength="8"></label>
+        <label>确认新密码<input id="confirmPassword" type="password" autocomplete="new-password" minlength="8"></label>
+        <p class="field-note">至少 8 位，建议包含大小写字母和符号。</p>
+        <p id="passwordError" class="form-error" role="alert" hidden></p>
+        <div class="form-action"><button class="button button-outline" type="submit" id="passwordSave">更新密码</button></div>
+      </form>
+    </section>
+  </div>
+
+  <section class="work-panel" aria-labelledby="sessionHeading">
+    <div class="panel-heading">
+      <span class="icon-chip"><svg class="glyph" aria-hidden="true"><use href="assets/workspace-icons.svg#monitor"></use></svg></span>
+      <div><h2 id="sessionHeading">登录设备</h2><p>只显示设备编号与时间，不保存浏览器指纹。</p></div>
+      <button class="button button-quiet" type="button" id="revokeOthers">下线其他设备</button>
+    </div>
+    <div id="sessionList" class="session-list" aria-busy="true"></div>
+    <p id="sessionResult" class="field-note" role="status"></p>
+  </section>
+</main>
+</body>
+</html>

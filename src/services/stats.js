@@ -43,7 +43,7 @@ export function overviewStats(db, query, config) {
     peakCounts.set(hour, (peakCounts.get(hour) || 0) + 1);
     const day = daily.get(row.date);
     if (day) day.reservationCount += 1;
-    if (row.status === "approved") {
+    if (["approved", "checked_in", "completed"].includes(row.status)) {
       approvedMinutes += durationMinutes;
       if (day) day.approvedHours += durationMinutes / 60;
     }

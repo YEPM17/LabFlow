@@ -1,6 +1,6 @@
 {
-  "name": "labflow-backend",
-  "version": "1.0.0",
+  "name": "labflow-workspace",
+  "version": "1.5.1",
   "private": true,
   "description": "LabFlow campus laboratory equipment reservation backend",
   "type": "module",

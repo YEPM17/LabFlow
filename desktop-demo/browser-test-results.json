@@ -1,0 +1,79 @@
+{
+  "filtered": 1,
+  "booked": 1,
+  "conflict": true,
+  "repairSubmitted": 1,
+  "approved": 1,
+  "repairCompleted": 1,
+  "edited": true,
+  "added": true,
+  "deleted": true,
+  "cancelled": 1,
+  "errors": [],
+  "homeOverflow": [
+    {
+      "w": 1280,
+      "scroll": 1280,
+      "client": 1280
+    },
+    {
+      "w": 1366,
+      "scroll": 1366,
+      "client": 1366
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "client": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "client": 1920
+    }
+  ],
+  "teacherOverflow": [
+    {
+      "w": 1280,
+      "scroll": 1280,
+      "client": 1280
+    },
+    {
+      "w": 1366,
+      "scroll": 1366,
+      "client": 1366
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "client": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "client": 1920
+    }
+  ],
+  "studentOverflow": [
+    {
+      "w": 1280,
+      "scroll": 1280,
+      "client": 1280
+    },
+    {
+      "w": 1366,
+      "scroll": 1366,
+      "client": 1366
+    },
+    {
+      "w": 1440,
+      "scroll": 1440,
+      "client": 1440
+    },
+    {
+      "w": 1920,
+      "scroll": 1920,
+      "client": 1920
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于 LabFlow · 工作台</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css?v=workspace-151">
+  <script src="data.js" defer></script>
+  <script src="ui.js?v=workspace-151" defer></script>
+  <script src="about.js?v=workspace-151" defer></script>
+</head>
+<body class="work-ui about-body">
+<a class="skip-link" href="#workMain">跳到主要内容</a>
+<header class="work-header"><div class="work-header-inner">
+  <a class="work-brand" id="aboutBrand" href="#"><span class="work-brand-mark">LF</span><span>LabFlow<small>关于项目</small></span></a>
+  <div class="work-header-actions"><div id="accountMenuMount"></div></div>
+</div></header>
+<main id="workMain" class="shell about-shell" tabindex="-1" hidden>
+  <a class="button button-quiet back-action" id="returnWorkspaceTop" href="#"><svg class="glyph" aria-hidden="true"><use href="assets/workspace-icons.svg#arrow-left"></use></svg>返回当前工作台</a>
+  <section class="about-hero work-panel" aria-labelledby="aboutHeading">
+    <span class="about-mark" aria-hidden="true">LF</span>
+    <div><p class="about-kicker">LabFlow Workspace</p><h1 id="aboutHeading">让实验管理更清晰。</h1><p>LabFlow 将设备查询、预约申请、教师审核、报修处理与账号管理整理到同一个前端工作台中。</p></div>
+  </section>
+  <section class="about-grid" aria-label="项目信息">
+    <article class="work-panel"><span>当前版本</span><strong>1.5.1</strong><p>完善教师端设备二维码预览与返回体验。</p></article>
+    <article class="work-panel"><span>开发部分</span><strong>前端</strong><p>负责网页端界面、移动端适配与交互体验。</p></article>
+    <article class="work-panel"><span>项目团队</span><strong>LabFlow Team</strong><p>软件工程课程团队项目。</p></article>
+  </section>
+  <section class="work-panel about-account" aria-labelledby="aboutAccountHeading">
+    <div><p class="about-kicker">当前会话</p><h2 id="aboutAccountHeading">你仍处于登录状态</h2><p><span id="aboutUserName">当前用户</span> · <span id="aboutRole">用户</span></p></div>
+    <a class="button button-primary" id="returnWorkspace" href="#">返回当前工作台</a>
+  </section>
+</main>
+</body>
+</html>

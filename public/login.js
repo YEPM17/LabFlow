@@ -1,6 +1,7 @@
 const DEMO_ACCOUNTS = {
   student: { username: "student", password: "Student@2026" },
-  teacher: { username: "teacher", password: "Teacher@2026" }
+  teacher: { username: "teacher", password: "Teacher@2026" },
+  admin: { username: "admin", password: "Admin@2026" }
 };
 
 const roleSelect = document.getElementById("role");
@@ -18,13 +19,19 @@ function fillDemoAccount() {
 }
 
 const requestedRole = new URLSearchParams(location.search).get("role");
-if (["student", "teacher"].includes(requestedRole)) roleSelect.value = requestedRole;
+if (["student", "teacher", "admin"].includes(requestedRole)) roleSelect.value = requestedRole;
 fillDemoAccount();
 roleSelect.addEventListener("change", () => {
   fillDemoAccount();
   usernameInput.focus();
   usernameInput.select();
 });
+
+function nextTarget(next, role) {
+  if (!next || !next.startsWith("/") || next.startsWith("//")) return null;
+  const page = role === "student" ? "/student.html" : role === "admin" ? "/admin.html" : "/teacher.html";
+  return next.startsWith(page) ? next : null;
+}
 
 document.getElementById("loginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -43,7 +50,8 @@ document.getElementById("loginForm").addEventListener("submit", async (event) =>
       body: { username, password },
       redirectOn401: false
     });
-    location.replace(roleHome(result.user.role));
+    const next = new URLSearchParams(location.search).get("next");
+    location.replace(nextTarget(next, result.user.role) || roleHome(result.user.role));
   } catch (error) {
     showError(error.message, passwordInput);
     loginButton.disabled = false;

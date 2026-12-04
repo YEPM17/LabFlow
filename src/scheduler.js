@@ -1,8 +1,12 @@
 import { atLocal } from "./time.js";
 import { createNotification } from "./services/notifications.js";
-import { reservationsForReminder } from "./services/reservations.js";
+import { reservationsForReminder, sweepNoShows } from "./services/reservations.js";
 
 const REMINDER_MINUTES = 15;
+
+export function runNoShowScan(db, config) {
+  return sweepNoShows(db, config);
+}
 
 export function runReminderScan(db, config) {
   const now = Date.now();
@@ -30,18 +34,20 @@ export function runReminderScan(db, config) {
 }
 
 export function startReminderScheduler(db, config, intervalMs = 30_000) {
-  const timer = setInterval(() => {
+  const tick = () => {
+    try {
+      runNoShowScan(db, config);
+    } catch (error) {
+      console.error(`[scheduler] no-show ${error.stack || error}`);
+    }
     try {
       runReminderScan(db, config);
     } catch (error) {
       console.error(`[scheduler] ${error.stack || error}`);
     }
-  }, intervalMs);
+  };
+  const timer = setInterval(tick, intervalMs);
   timer.unref();
-  try {
-    runReminderScan(db, config);
-  } catch (error) {
-    console.error(`[scheduler] ${error.stack || error}`);
-  }
+  tick();
   return () => clearInterval(timer);
 }

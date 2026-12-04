@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>系统管理 · LabFlow</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css?v=workspace-151">
+  <script src="data.js" defer></script>
+  <script src="ui.js?v=workspace-151" defer></script>
+  <script src="admin.js?v=workspace-151" defer></script>
+</head>
+<body class="work-ui teacher-body admin-body">
+<a class="skip-link" href="#workMain">跳到主要内容</a>
+<aside class="teacher-sidebar admin-sidebar">
+  <a class="work-brand" href="index.html"><span class="work-brand-mark">LF</span><span>LabFlow<small>系统管理工作台</small></span></a>
+  <nav class="teacher-nav" aria-label="系统管理导航">
+    <button aria-current="page" type="button"><svg class="glyph" aria-hidden="true"><use href="assets/workspace-icons.svg#settings-2"></use></svg>账号管理</button>
+  </nav>
+</aside>
+<main id="workMain" class="teacher-shell admin-shell" tabindex="-1">
+  <div class="teacher-context">
+    <span class="icon-text"><svg class="glyph" aria-hidden="true"><use href="assets/workspace-icons.svg#settings-2"></use></svg><b>系统管理员</b><span id="adminName"></span></span>
+    <div class="teacher-context-actions"><div id="accountMenuMount"></div></div>
+  </div>
+  <section class="work-section" aria-labelledby="adminHeading">
+    <div class="section-bar">
+      <div><h1 id="adminHeading" tabindex="-1">用户与权限</h1><p>创建账号、分配角色，并管理账号状态与密码。</p></div>
+      <button class="button button-primary" id="addUserButton" type="button"><svg class="glyph" aria-hidden="true"><use href="assets/workspace-icons.svg#plus"></use></svg>新增账号</button>
+    </div>
+    <div class="stats-grid admin-stats" aria-label="账号统计">
+      <div class="stat-card"><span>账号总数</span><strong id="totalUsers">—</strong></div>
+      <div class="stat-card"><span>启用账号</span><strong id="activeUsers">—</strong></div>
+      <div class="stat-card"><span>学生账号</span><strong id="studentUsers">—</strong></div>
+      <div class="stat-card"><span>管理员</span><strong id="adminUsers">—</strong></div>
+    </div>
+    <section class="work-panel admin-directory" aria-labelledby="directoryHeading">
+      <div class="panel-heading"><div><h2 id="directoryHeading">账号目录</h2><p>筛选并维护已注册用户。</p></div></div>
+      <div class="admin-filters">
+        <label class="search-field"><span class="visually-hidden">搜索账号</span><svg class="glyph" aria-hidden="true"><use href="assets/workspace-icons.svg#search"></use></svg><input id="userSearch" type="search" placeholder="搜索姓名、用户名或邮箱"></label>
+        <label>角色<select id="roleFilter"><option value="all">全部角色</option><option value="student">学生</option><option value="teacher">教师</option><option value="admin">管理员</option></select></label>
+        <label>状态<select id="statusFilter"><option value="all">全部状态</option><option value="active">已启用</option><option value="disabled">已停用</option></select></label>
+      </div>
+      <div class="queue-bar"><p id="userResult" class="field-note" role="status" tabindex="-1">正在读取账号…</p><button class="button button-outline" id="userRetry" type="button" hidden>重试</button></div>
+      <div class="table-shell"><table aria-labelledby="directoryHeading"><thead><tr><th scope="col">用户</th><th scope="col">角色</th><th scope="col">邮箱</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead><tbody id="userTable"></tbody></table></div>
+    </section>
+  </section>
+</main>
+<dialog id="userDialog" class="work-dialog" aria-labelledby="userDialogTitle">
+  <form id="userForm" class="dialog-content" novalidate>
+    <div class="dialog-heading"><h2 id="userDialogTitle">新增账号</h2><button class="button button-icon button-quiet" type="button" aria-label="关闭" data-close-user><svg class="glyph" aria-hidden="true"><use href="assets/workspace-icons.svg#x"></use></svg></button></div>
+    <input id="editingUserId" type="hidden">
+    <label>用户名<input id="userUsername" autocomplete="off" minlength="3" maxlength="40" placeholder="例如：student2"></label>
+    <label>姓名<input id="userDisplayName" maxlength="60" placeholder="例如：林同学"></label>
+    <label>邮箱（可选）<input id="userEmail" type="email" maxlength="120" placeholder="name@example.com"></label>
+    <label>角色<select id="userRole"><option value="student">学生</option><option value="teacher">教师</option><option value="admin">系统管理员</option></select></label>
+    <label>密码<input id="userPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="至少 8 位"></label>
+    <label id="activeField" class="admin-checkbox" hidden><input id="userActive" type="checkbox" checked>允许该账号登录</label>
+    <p id="userFormHint" class="field-note">新账号创建后立即启用。</p>
+    <p id="userFormError" class="form-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button class="button button-outline" type="button" data-close-user>取消</button><button id="userSaveButton" class="button button-primary" type="submit">创建账号</button></div>
+  </form>
+</dialog>
+</body>
+</html>

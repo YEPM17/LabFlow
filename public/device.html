@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设备查询 · LabFlow</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css?v=workspace-151">
+  <script src="data.js" defer></script>
+  <script src="ui.js?v=workspace-151" defer></script>
+  <script src="device.js?v=workspace-151" defer></script>
+</head>
+<body class="work-ui device-body">
+<a class="skip-link" href="#workMain">跳到主要内容</a>
+<header class="work-header"><div class="work-header-inner">
+  <a class="work-brand" href="index.html"><span class="work-brand-mark">LF</span><span>LabFlow<small>设备查询</small></span></a>
+  <div class="work-header-actions">
+    <a class="button button-quiet" href="index.html#equipment">设备目录</a>
+    <a class="button button-outline" href="login.html">登录</a>
+  </div></div>
+</header>
+<main id="workMain" class="public-shell shell" tabindex="-1">
+  <a class="button button-quiet back-action" href="index.html#equipment"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#arrow-left"></use></svg>返回设备目录</a>
+  <section class="state-box public-loading" id="publicLoading" role="status" hidden><span class="spinner-border" aria-hidden="true"></span>正在核对设备信息…</section>
+  <section class="public-error work-panel" id="errorBox" hidden aria-labelledby="deviceErrorTitle">
+    <span class="icon-chip"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#circle-alert"></use></svg></span>
+    <div><h1 id="deviceErrorTitle">未能打开设备</h1><p id="deviceErrorText" role="status"></p>
+    <button type="button" class="button button-outline" id="retryPublic" hidden>重新加载</button>
+    <a class="button button-quiet" href="#deviceLookupCard">按编号重新查询 <svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#arrow-down"></use></svg></a></div>
+  </section>
+  <section id="devicePanel" class="public-device-grid" aria-labelledby="deviceName" hidden>
+    <article class="work-panel public-identity">
+      <div class="public-art">
+        <svg class="device-wave" viewBox="0 0 560 146" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="device-wave-guide" d="M0 89 H560"></path>
+          <path class="device-wave-base" d="M0 89 H62 C83 89 86 63 107 63 S136 111 156 111 S178 44 204 44 S231 89 252 89 H309 C328 89 338 62 356 62 S387 107 405 107 S430 56 451 56 S479 89 503 89 H560"></path>
+          <path class="device-wave-trace" pathLength="1" d="M0 89 H62 C83 89 86 63 107 63 S136 111 156 111 S178 44 204 44 S231 89 252 89 H309 C328 89 338 62 356 62 S387 107 405 107 S430 56 451 56 S479 89 503 89 H560"></path>
+        </svg>
+        <span id="publicArt"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#monitor"></use></svg></span></div>
+      <div class="public-identity-content">
+        <div class="device-identity-meta"><span class="status" id="deviceStatus"></span><span id="deviceMeta"></span></div>
+        <h1 id="deviceName"></h1>
+        <p id="deviceDescription"></p>
+        <dl class="device-facts">
+          <div><dt><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#map-pin"></use></svg>所在实验室</dt><dd id="publicRoom"></dd></div>
+          <div><dt><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#hash"></use></svg>预约编号</dt><dd class="code-detail"><code id="deviceCode"></code><button type="button" class="button button-quiet" id="copyCode"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#copy"></use></svg>复制</button></dd></div>
+        </dl>
+        <p class="field-note" id="copyHint" role="status"></p>
+      </div>
+    </article>
+    <aside class="work-panel public-actions" aria-labelledby="publicBookingTitle">
+      <div class="panel-heading"><span class="icon-chip"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#calendar-days"></use></svg></span><div><h2 id="publicBookingTitle">预约设备</h2><p id="publicBookingHint">使用学生账号登录，随后选择实验时段。</p></div></div>
+      <ol class="public-steps" id="publicSteps" aria-label="预约流程进度">
+        <li data-step="device"><span class="step-node">1</span><span>核对设备</span></li>
+        <li data-step="account"><span class="step-node">2</span><span>学生身份</span></li>
+        <li data-step="slot"><span class="step-node">3</span><span>选择时段</span></li>
+      </ol>
+      <button class="button button-primary" id="bookButton" type="button"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#arrow-right"></use></svg>预约这台设备</button>
+      <p id="publicActionError" class="form-error" role="alert" hidden></p>
+      <details id="publicShare" class="disclosure qr-disclosure">
+        <summary><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#qr-code"></use></svg>查看设备二维码 <svg class="glyph disclosure-chevron" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#chevron-down"></use></svg></summary>
+        <div class="disclosure-content qr-content"><p class="field-note" id="qrImageResult" role="status"></p><img hidden id="publicQrImage" width="156" height="156" decoding="async" alt="这台设备的预约二维码"><a class="button button-quiet" id="publicQrLink">打开二维码 <svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#arrow-right"></use></svg></a></div>
+      </details>
+    </aside>
+  </section>
+  <section class="work-panel public-lookup" id="deviceLookupCard" aria-labelledby="publicLookupTitle">
+    <div class="panel-heading"><span class="icon-chip"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#qr-code"></use></svg></span><div><h2 id="publicLookupTitle">按设备编号查询</h2><p id="codeHint">编号印在贴纸上，字母不区分大小写。</p></div></div>
+    <form id="publicLookupForm" action="device.html" method="get">
+      <label for="codeInput">设备预约编号</label>
+      <div class="public-code-row"><span class="input-with-icon"><svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#hash"></use></svg><input id="codeInput" type="text" name="code" placeholder="例如 LF-CVVWE8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="codeHint codeError"></span><button type="submit" class="button button-primary" id="codeButton">查询设备 <svg class="glyph" aria-hidden="true" focusable="false"><use href="assets/workspace-icons.svg#arrow-right"></use></svg></button></div>
+      <p id="codeError" class="form-error" role="alert" hidden></p>
+    </form>
+    <noscript><p>设备详情和预约需要启用 JavaScript。</p></noscript>
+  </section>
+</main>
+</body>
+</html>
+
+
+

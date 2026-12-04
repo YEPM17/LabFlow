@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>福大 LabFlow · 实验设备预约演示</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+  <div class="login-shell">
+  <section class="login-intro">
+    <div class="eyebrow">FUZHOU UNIVERSITY · CAMPUS LABS</div>
+    <div class="intro-mark">福<span>大</span> / LabFlow</div>
+    <h1>让每一次实验，<br>从容开始。</h1>
+    <p>面向福州大学教学与科研场景的实验设备预约体验。查找设备、安排时段、跟进维修，在一个清晰的工作台完成。</p>
+    <div class="intro-steps"><span>01 发现设备</span><span>02 提交预约</span><span>03 实验使用</span></div>
+    <small>旗山校区 · 实验室预约体验版</small>
+  </section>
+  <div class="login-card">
+    <a class="login-showcase-link" href="index.html">返回首页 <span aria-hidden="true">↗</span></a>
+    <div class="logo">LabFlow / 进入工作台 <span>↗</span></div>
+    <h2>欢迎使用 LabFlow</h2>
+    <p>选择身份，体验学生预约或教师管理流程。</p>
+    <form id="loginForm">
+    <label for="role">选择使用身份</label>
+    <select id="role" name="role">
+      <option value="student">学生 Student</option>
+      <option value="teacher">教师 Teacher</option>
+    </select>
+    <label for="username">演示姓名</label>
+    <input id="username" name="username" autocomplete="username" placeholder="例如：陈同学 / 林老师">
+    <label for="password">演示口令</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="输入任意内容即可体验">
+    <p id="loginError" class="login-error" role="alert" hidden></p>
+    <button class="primary-btn" type="submit">
+      进入演示系统 <span aria-hidden="true">→</span>
+    </button>
+    </form>
+    <p class="hint">仅为前端演示：任意姓名和口令均可进入，数据保存在当前浏览器中，不连接福州大学统一身份认证。</p>
+  </div>
+  </div>
+  <script>
+    const requestedRole = new URLSearchParams(location.search).get("role");
+    if (["student", "teacher"].includes(requestedRole)) document.getElementById("role").value = requestedRole;
+    document.getElementById("loginForm").addEventListener("submit", login);
+    function login(event) {
+      event.preventDefault();
+      const username =
+        document.getElementById("username").value.trim();
+      const password =
+        document.getElementById("password").value;
+      const role = document.getElementById("role").value;
+      if (!username || !password) {
+        const error = document.getElementById("loginError");
+        error.textContent = !username ? "请输入演示姓名。" : "请输入演示口令。";
+        error.hidden = false;
+        document.getElementById(!username ? "username" : "password").focus();
+        return;
+      }
+      document.getElementById("loginError").hidden = true;
+      sessionStorage.setItem("labflowUser", username);
+      sessionStorage.setItem("labflowRole", role);
+      if (role === "student") {
+        window.location.href = "student.html";
+      } else {
+        window.location.href = "teacher.html";
+      }
+    }
+  </script>
+</body>
+</html>
+
