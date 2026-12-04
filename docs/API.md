@@ -19,8 +19,8 @@ Unified error shape:
 
 | Role | Permissions |
 | --- | --- |
-| `student` | Read devices, create/cancel own reservations, create and read own repairs, read own notifications |
-| `teacher` | Everything a student can read, review reservations, manage repairs, manage equipment, read statistics and staff notifications |
+| `student` | Read devices, create/cancel/check in/return own reservations, create and read own repairs, read own notifications, manage own profile, password and sessions |
+| `teacher` | Everything a student can read, review reservations, mark no-shows, manage repairs, manage equipment and device photos, read statistics and staff notifications |
 | `admin` | Teacher permissions plus user-account management |
 
 ## Authentication
@@ -57,6 +57,44 @@ Returns the current user, session expiry and unread-notification count. Requires
 
 Deletes the current session and clears the cookie. Returns `204`.
 
+## Account center
+
+Every signed-in user can read and edit their own profile. Username, role and
+active flag belong to the administrator API and are rejected here with
+`PROTECTED_FIELD`, so a crafted request cannot escalate privileges.
+
+### `GET /me`
+
+Returns `{ user, session: { id, expiresAt }, editable: ["displayName", "email"] }`.
+`session.id` is a 16-character fingerprint of the stored token hash; the token
+itself never leaves the HTTP-only cookie.
+
+### `PATCH /me`
+
+Body: `displayName` (1–60), `email` (optional, validated). Sending `username`,
+`role`, `active` or `password` returns `400 PROTECTED_FIELD`.
+
+### `POST /me/password`
+
+Body: `currentPassword`, `newPassword` (≥ 8). The current password is verified
+with scrypt before anything is written; the new hash replaces the old one and
+every other session of that user is deleted in the same transaction, so a
+borrowed device is signed out immediately. Five wrong attempts per IP per
+10 minutes return `429 TOO_MANY_ATTEMPTS`.
+
+### `GET /me/sessions`
+
+Returns `{ items: [{ id, current, createdAt, lastSeenAt, expiresAt }] }`.
+Only live sessions are listed; `current: true` marks the device in use.
+
+### `DELETE /me/sessions/:id`
+
+Signs one other device out. Passing the current session id returns
+`409 CANNOT_REVOKE_CURRENT` — use `POST /auth/logout` instead.
+
+### `POST /me/sessions/revoke-others`
+
+Deletes every session except the current one and returns `{ revoked }`.
 ## Public devices
 
 ### `GET /public/devices`
@@ -68,6 +106,7 @@ No login required. Returns the effective status of every device:
   "devices": [
     {
       "id": 1,
+      "code": "LF-CVVWE8",
       "name": "数字示波器",
       "room": "实验楼 A201",
       "type": "电子测量",
@@ -80,6 +119,12 @@ No login required. Returns the effective status of every device:
 
 `status` is one of `available`, `reserved`, `maintenance`. `reserved` means an approved reservation is active at the current time.
 
+### `GET /public/devices/code/:code`
+
+No login required. Looks a device up by its human-typable reservation code (`LF-` plus six characters from `23456789ABCDEFGHJKLMNPQRSTUVWXYZ`), for cases where the QR code cannot be scanned.
+
+Returns `{ "device": { ... } }`, or `404 NOT_FOUND` for an unknown code.
+
 ## Devices
 
 All endpoints below require login.
@@ -90,7 +135,7 @@ Query parameters:
 
 | Name | Description |
 | --- | --- |
-| `q` | Match name, room or type |
+| `q` | Match name, model, room, type or device code |
 | `status` | `available`, `reserved` or `maintenance` |
 | `room` | Exact room name |
 | `type` | Exact equipment type |
@@ -112,7 +157,7 @@ Response includes `items`, `total`, pagination, `summary` and available `filters
 
 ### `GET /devices/:id`
 
-Returns `{ "device": { ... } }`.
+Returns `{ "device": { ... } }`, including the device `code` (`LF-XXXXXX`).
 
 ### `GET /devices/:id/availability`
 
@@ -139,6 +184,34 @@ Query: `date=YYYY-MM-DD&start=HH:mm&end=HH:mm`.
 
 Blocking reservations do not expose student names.
 
+### `GET /devices/:id/qr.svg`
+
+Public. Returns an `image/svg+xml` QR code whose payload is `${PUBLIC_BASE_URL}/device.html?device=<id>`. When `PUBLIC_BASE_URL` is empty the request `Host` header is used, so printed stickers should be generated from the public origin (or with `PUBLIC_BASE_URL` set).
+
+```text
+Content-Type: image/svg+xml; charset=utf-8
+Cache-Control: public, max-age=300
+```
+
+A missing device returns `404 NOT_FOUND`.
+
+### `GET /devices/:id/image`
+
+Public. Streams the stored photo with its real MIME type and
+`Cache-Control: public, max-age=300`. Returns `404` when the device has no
+photo or the file is missing.
+
+### `POST /devices/:id/image` (teacher/admin)
+
+Body: `{ "data": "data:image/png;base64,..." }`. The declared type must match
+the file signature (JPEG/PNG/WebP/GIF) and the file must be ≤ 2 MB. The new file
+is written first and the old one is deleted after the database update commits,
+so a failed upload never leaves a broken reference.
+
+### `DELETE /devices/:id/image` (teacher/admin)
+
+Clears `image_name`/`image_mime` and removes the file from disk. The device
+record keeps working with the type icon instead of a photo.
 ### `POST /devices` (teacher/admin)
 
 ```json
@@ -216,6 +289,31 @@ Pending reservations can be cancelled before their start time. Approved reservat
 
 `decision` is `approved` or `rejected`. Approval re-checks device state and approved-only overlap. The student receives an in-app notification. Returns `409 ALREADY_REVIEWED` on duplicate review.
 
+### `POST /reservations/:id/checkin` (student, owner)
+
+Allowed only for an `approved` booking, from 15 minutes before the start until
+the end of the slot (`CHECKIN_NOT_OPEN` / `CHECKIN_CLOSED`). Sets
+`status = checked_in` and `checked_in_at`; the device immediately reports
+`reserved`.
+
+### `POST /reservations/:id/return`
+
+Closes a `checked_in` booking: `status = completed`, `returned_at` is written and
+the device becomes bookable again. The owning student or any staff member may
+call it.
+
+### `POST /reservations/:id/no-show` (teacher/admin)
+
+Marks an `approved` booking that was never checked in as `no_show`, but only
+after its start time (`RESERVATION_NOT_STARTED` otherwise). The scheduler does
+the same automatically 30 minutes after the slot ends.
+
+Students see a running `noShow` block in `GET /reservations`:
+`{ count, limit, windowDays, blocked }`. Once the count reaches the limit inside
+the window, `POST /reservations` returns `409 NO_SHOW_LIMIT`.
+
+Reservation `status` therefore has seven values:
+`pending`, `approved`, `checked_in`, `completed`, `rejected`, `cancelled`, `no_show`.
 ## Repairs
 
 Photos are sent as base64 data URLs in JSON. This keeps the project dependency-free; the server validates MIME signatures, limits each photo to 2 MB and accepts at most three photos.

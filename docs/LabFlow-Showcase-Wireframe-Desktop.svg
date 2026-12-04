@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="3190" viewBox="0 0 1440 3190" role="img" aria-label="LabFlow Showcase · Desktop 1440px · design wireframe"><title>LabFlow Showcase · Desktop 1440px · design wireframe</title><style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style>
+<rect x="0" y="0" width="1440" height="3190" rx="0" fill="#F3F0E9" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="76" rx="0" fill="#FFFDF8" stroke="none" stroke-width="1"/>
+<line x1="0" y1="76" x2="1440" y2="76" stroke="#C5C5BA" stroke-width="1"/>
+<text x="96" y="34" fill="#1C2325" font-size="28" font-weight="700" text-anchor="start">LabFlow</text>
+<text x="96" y="55" fill="#525D5B" font-size="11" font-weight="400" text-anchor="start">实验设备管理体验版</text>
+<text x="510" y="44" fill="#1C2325" font-size="15" font-weight="400" text-anchor="start">设备目录</text>
+<text x="610" y="44" fill="#1C2325" font-size="15" font-weight="400" text-anchor="start">扫码指南</text>
+<text x="710" y="44" fill="#1C2325" font-size="15" font-weight="400" text-anchor="start">预约流程</text>
+<text x="810" y="44" fill="#1C2325" font-size="15" font-weight="400" text-anchor="start">校园</text>
+<text x="1050" y="44" fill="#892E39" font-size="15" font-weight="600" text-anchor="start">学生入口 ↗</text>
+<rect x="1182" y="15" width="162" height="46" rx="8" fill="#FFFDF8" stroke="#892E39" stroke-width="1"/>
+<text x="1263.0" y="43.25" fill="#892E39" font-size="15" font-weight="600" text-anchor="middle">教师入口 ↗</text>
+<text x="96" y="132" fill="#892E39" font-size="13" font-weight="600" text-anchor="start">01 / TASK-FIRST HERO</text>
+<text x="96" y="166" fill="#525D5B" font-size="15" font-weight="400" text-anchor="start">福州大学 · 实验设备管理体验版</text>
+<text x="96" y="250" fill="#1C2325" font-size="72" font-weight="700" text-anchor="start">让实验，</text>
+<text x="96" y="334" fill="#1C2325" font-size="72" font-weight="700" text-anchor="start">有序发生。</text>
+<text x="96" y="382" fill="#525D5B" font-size="18" font-weight="400" text-anchor="start">扫码或输入设备贴纸上的编号，确认设备位置和当前状态，</text>
+<text x="96" y="410" fill="#525D5B" font-size="18" font-weight="400" text-anchor="start">再选择实验时段。</text>
+<rect x="96" y="438" width="680" height="224" rx="14" fill="#FFFDF8" stroke="#C5C5BA" stroke-width="1"/>
+<text x="120" y="470" fill="#1C2325" font-size="22" font-weight="700" text-anchor="start">按设备编号查询</text>
+<text x="120" y="506" fill="#1C2325" font-size="14" font-weight="600" text-anchor="start">设备预约编号</text>
+<rect x="120" y="518" width="440" height="48" rx="8" fill="#FFFFFF" stroke="#727B76" stroke-width="1"/>
+<text x="135" y="550" fill="#525D5B" font-size="17" font-weight="400" text-anchor="start">LF-XXXXXX</text>
+<rect x="572" y="518" width="180" height="48" rx="8" fill="#892E39" stroke="none" stroke-width="1"/>
+<text x="662.0" y="547.25" fill="#FFFFFF" font-size="15" font-weight="600" text-anchor="middle">查询设备</text>
+<text x="120" y="592" fill="#525D5B" font-size="13" font-weight="400" text-anchor="start">输入贴纸上的 LF- 加 6 位字母或数字。</text>
+<text x="120" y="630" fill="#892E39" font-size="16" font-weight="600" text-anchor="start">浏览设备目录 ↓</text>
+<text x="308" y="630" fill="#525D5B" font-size="14" font-weight="400" text-anchor="start">已扫描二维码？查看扫码指南</text>
+<text x="96" y="700" fill="#892E39" font-size="16" font-weight="600" text-anchor="start">学生工作台 ↗</text>
+<text x="278" y="700" fill="#892E39" font-size="16" font-weight="600" text-anchor="start">教师工作台 ↗</text>
+<text x="96" y="735" fill="#525D5B" font-size="13" font-weight="400" text-anchor="start">独立演示项目 · 非福州大学官方系统</text>
+<rect x="810" y="118" width="534" height="586" rx="14" fill="#DADDD2" stroke="#A5ADA4" stroke-width="1"/>
+<line x1="822" y1="130" x2="1332" y2="692" stroke="#B3B9AD" stroke-width="1"/>
+<line x1="1332" y1="130" x2="822" y2="692" stroke="#B3B9AD" stroke-width="1"/>
+<rect x="942.0" y="391.0" width="270" height="40" rx="5" fill="#FFFDF8" stroke="none" stroke-width="1"/>
+<text x="1077.0" y="417.0" fill="#525D5B" font-size="14" font-weight="600" text-anchor="middle">CAMPUS LAKE PHOTO</text>
+<text x="810" y="733" fill="#525D5B" font-size="12" font-weight="400" text-anchor="start">福州大学人工湖 · FradonStar · CC BY-SA 4.0（裁切/转码）</text>
+<rect x="0" y="790" width="1440" height="485" rx="0" fill="#FFFDF8" stroke="none" stroke-width="1"/>
+<line x1="0" y1="790" x2="1440" y2="790" stroke="#C5C5BA" stroke-width="1"/>
+<text x="96" y="830" fill="#892E39" font-size="12" font-weight="600" text-anchor="start">02 / LIVE EQUIPMENT CATALOG</text>
+<text x="96" y="877" fill="#1C2325" font-size="34" font-weight="700" text-anchor="start">找到适合本次实验的设备</text>
+<text x="96" y="911" fill="#525D5B" font-size="16" font-weight="400" text-anchor="start">查看设备及当前状态。预约时段以系统校验为准。</text>
+<text x="96" y="951" fill="#1C2325" font-size="14" font-weight="600" text-anchor="start">搜索设备目录</text>
+<rect x="96" y="963" width="494" height="48" rx="8" fill="#FFFFFF" stroke="#727B76" stroke-width="1"/>
+<text x="112" y="993" fill="#525D5B" font-size="16" font-weight="400" text-anchor="start">名称、位置、类型或设备编号</text>
+<rect x="606" y="963" width="160" height="48" rx="8" fill="#FFFFFF" stroke="#727B76" stroke-width="1"/>
+<text x="622" y="993" fill="#1C2325" font-size="15" font-weight="400" text-anchor="start">全部状态  ▾</text>
+<text x="1344" y="995" fill="#525D5B" font-size="13" font-weight="400" text-anchor="end">结果数 / 更新时间（API）</text>
+<rect x="96" y="1031" width="400" height="190" rx="12" fill="#FFFDF8" stroke="#C5C5BA" stroke-width="1"/>
+<text x="114" y="1067" fill="#1C2325" font-size="20" font-weight="700" text-anchor="start">设备名称 A</text>
+<text x="114" y="1094" fill="#525D5B" font-size="13" font-weight="400" text-anchor="start">设备类型 · 所在实验室</text>
+<rect x="114" y="1109" width="76" height="28" rx="5" fill="#E8F2E8" stroke="none" stroke-width="1"/>
+<text x="152" y="1128" fill="#216249" font-size="12" font-weight="600" text-anchor="middle">空闲</text>
+<text x="206" y="1128" fill="#525D5B" font-size="13" font-weight="500" text-anchor="start">LF-XXXXXX</text>
+<text x="114" y="1160" fill="#525D5B" font-size="13" font-weight="400" text-anchor="start">设备描述（API 返回）</text>
+<line x1="114" y1="1168" x2="478" y2="1168" stroke="#C5C5BA" stroke-width="1"/>
+<text x="114" y="1201" fill="#892E39" font-size="14" font-weight="600" text-anchor="start">查看设备与预约 ↗</text>
+<text x="478" y="1201" fill="#892E39" font-size="13" font-weight="500" text-anchor="end">查看二维码</text>
+<rect x="520" y="1031" width="400" height="190" rx="12" fill="#FFFDF8" stroke="#C5C5BA" stroke-width="1"/>
+<text x="538" y="1067" fill="#1C2325" font-size="20" font-weight="700" text-anchor="start">设备名称 B</text>
+<text x="538" y="1094" fill="#525D5B" font-size="13" font-weight="400" text-anchor="start">设备类型 · 所在实验室</text>
+<rect x="538" y="1109" width="76" height="28" rx="5" fill="#FAEEDB" stroke="none" stroke-width="1"/>
+<text x="576" y="1128" fill="#825117" font-size="12" font-weight="600" text-anchor="middle">使用中</text>
+<text x="630" y="1128" fill="#525D5B" font-size="13" font-weight="500" text-anchor="start">LF-XXXXXX</text>
+<text x="538" y="1160" fill="#525D5B" font-size="13" font-weight="400" text-anchor="start">设备描述（API 返回）</text>
+<line x1="538" y1="1168" x2="902" y2="1168" stroke="#C5C5BA" stroke-width="1"/>
+<text x="538" y="1201" fill="#892E39" font-size="14" font-weight="600" text-anchor="start">查看设备与预约 ↗</text>
+<text x="902" y="1201" fill="#892E39" font-size="13" font-weight="500" text-anchor="end">查看二维码</text>
+<rect x="944" y="1031" width="400" height="190" rx="12" fill="#FFFDF8" stroke="#C5C5BA" stroke-width="1"/>
+<text x="962" y="1067" fill="#1C2325" font-size="20" font-weight="700" text-anchor="start">设备名称 C</text>
+<text x="962" y="1094" fill="#525D5B" font-size="13" font-weight="400" text-anchor="start">设备类型 · 所在实验室</text>
+<rect x="962" y="1109" width="76" height="28" rx="5" fill="#FBE9EB" stroke="none" stroke-width="1"/>
+<text x="1000" y="1128" fill="#9B303E" font-size="12" font-weight="600" text-anchor="middle">维修中</text>
+<text x="1054" y="1128" fill="#525D5B" font-size="13" font-weight="500" text-anchor="start">LF-XXXXXX</text>
+<text x="962" y="1160" fill="#525D5B" font-size="13" font-weight="400" text-anchor="start">设备描述（API 返回）</text>
+<line x1="962" y1="1168" x2="1326" y2="1168" stroke="#C5C5BA" stroke-width="1"/>
+<text x="962" y="1201" fill="#892E39" font-size="14" font-weight="600" text-anchor="start">查看设备与预约 ↗</text>
+<text x="1326" y="1201" fill="#892E39" font-size="13" font-weight="500" text-anchor="end">查看二维码</text>
+<text x="96" y="1253" fill="#525D5B" font-size="12" font-weight="400" text-anchor="start">示例卡片 · 实际默认最多 6 台 / 3 列 · 数据来自公开 API</text>
+<text x="1344" y="1253" fill="#892E39" font-size="14" font-weight="600" text-anchor="end">显示更多设备 ↓</text>
+<text x="96" y="1330" fill="#892E39" font-size="12" font-weight="600" text-anchor="start">03 / SCAN &amp; CODE</text>
+<text x="96" y="1377" fill="#1C2325" font-size="34" font-weight="700" text-anchor="start">设备就在眼前？从贴纸开始。</text>
+<rect x="96" y="1396" width="310" height="202" rx="12" fill="#FFFDF8" stroke="#C5C5BA" stroke-width="1"/>
+<text x="251.0" y="1425" fill="#892E39" font-size="12" font-weight="600" text-anchor="middle">标签示意 · 不可扫描</text>
+<rect x="203.5" y="1435" width="95" height="95" rx="4" fill="#EAE5DB" stroke="#7E8883" stroke-width="1"/>
+<rect x="210.5" y="1442.0" width="14.2" height="14.2" rx="0" fill="#8D938C" stroke="none" stroke-width="1"/>
+<rect x="210.5" y="1474.4" width="14.2" height="14.2" rx="0" fill="#8D938C" stroke="none" stroke-width="1"/>
+<rect x="210.5" y="1506.8" width="14.2" height="14.2" rx="0" fill="#8D938C" stroke="none" stroke-width="1"/>
+<rect x="226.7" y="1458.2" width="14.2" height="14.2" rx="0" fill="#8D938C" stroke="none" stroke-width="1"/>
+<rect x="226.7" y="1490.6" width="14.2" height="14.2" rx="0" fill="#8D938C" stroke="none" stroke-width="1"/>
+<rect x="242.9" y="1458.2" width="14.2" height="14.2" rx="0" fill="#8D938C" stroke="none" stroke-width="1"/>
+<rect x="242.9" y="1490.6" width="14.2" height="14.2" rx="0" fill="#8D938C" stroke="none" stroke-width="1"/>
+<rect x="259.1" y="1442.0" width="14.2" height="14.2" rx="0" fill="#8D938C" stroke="none" stroke-width="1"/>
+<rect x="259.1" y="1474.4" width="14.2" height="14.2" rx="0" fill="#8D938C" stroke="none" stroke-width="1"/>
+<rect x="259.1" y="1506.8" width="14.2" height="14.2" rx="0" fill="#8D938C" stroke="none" stroke-width="1"/>
+<rect x="275.3" y="1442.0" width="14.2" height="14.2" rx="0" fill="#8D938C" stroke="none" stroke-width="1"/>
+<rect x="275.3" y="1474.4" width="14.2" height="14.2" rx="0" fill="#8D938C" stroke="none" stroke-width="1"/>
+<rect x="275.3" y="1506.8" width="14.2" height="14.2" rx="0" fill="#8D938C" stroke="none" stroke-width="1"/>
+<line x1="203.5" y1="1530" x2="298.5" y2="1435" stroke="#892E39" stroke-width="4"/>
+<text x="251.0" y="1580" fill="#1C2325" font-size="14" font-weight="600" text-anchor="middle">LF-XXXXXX</text>
+<rect x="438" y="1396" width="284" height="138" rx="12" fill="#FFFDF8" stroke="#C5C5BA" stroke-width="1"/>
+<text x="454" y="1432" fill="#1C2325" font-size="19" font-weight="700" text-anchor="start">01 扫码或输编号</text>
+<text x="454" y="1470" fill="#525D5B" font-size="14" font-weight="400" text-anchor="start">用手机相机读取贴纸</text>
+<text x="730" y="1471" fill="#892E39" font-size="18" font-weight="600" text-anchor="start">→</text>
+<rect x="749" y="1396" width="284" height="138" rx="12" fill="#FFFDF8" stroke="#C5C5BA" stroke-width="1"/>
+<text x="765" y="1432" fill="#1C2325" font-size="19" font-weight="700" text-anchor="start">02 核对设备</text>
+<text x="765" y="1470" fill="#525D5B" font-size="14" font-weight="400" text-anchor="start">确认名称、位置、状态</text>
+<text x="1041" y="1471" fill="#892E39" font-size="18" font-weight="600" text-anchor="start">→</text>
+<rect x="1060" y="1396" width="284" height="138" rx="12" fill="#FFFDF8" stroke="#C5C5BA" stroke-width="1"/>
+<text x="1076" y="1432" fill="#1C2325" font-size="19" font-weight="700" text-anchor="start">03 登录预约</text>
+<text x="1076" y="1470" fill="#525D5B" font-size="14" font-weight="400" text-anchor="start">学生进入同一设备</text>
+<rect x="438" y="1550" width="196" height="48" rx="8" fill="#892E39" stroke="none" stroke-width="1"/>
+<text x="536.0" y="1579.25" fill="#FFFFFF" font-size="15" font-weight="600" text-anchor="middle">输入设备编号 ↑</text>
+<text x="660" y="1580" fill="#892E39" font-size="15" font-weight="600" text-anchor="start">打开公开查询页 ↗</text>
+<rect x="0" y="1650" width="1440" height="620" rx="0" fill="#1C2325" stroke="none" stroke-width="1"/>
+<text x="96" y="1698" fill="#E2A5AB" font-size="12" font-weight="600" text-anchor="start">04 / FIVE-STEP PROCESS</text>
+<text x="96" y="1747" fill="#FFFDF8" font-size="34" font-weight="700" text-anchor="start">预约不是一张表单。它是一段有回应的流程。</text>
+<rect x="96" y="1782" width="548" height="66" rx="8" fill="#3C4242" stroke="#E2A5AB" stroke-width="1"/>
+<text x="114" y="1810" fill="#E2A5AB" font-size="16" font-weight="600" text-anchor="start">01</text>
+<text x="168" y="1809" fill="#FFFDF8" font-size="18" font-weight="600" text-anchor="start">查询设备</text>
+<text x="168" y="1831" fill="#D5DAD5" font-size="13" font-weight="400" text-anchor="start">扫码、编号或搜索</text>
+<rect x="96" y="1858" width="548" height="66" rx="8" fill="#2B3334" stroke="#515B59" stroke-width="1"/>
+<text x="114" y="1886" fill="#E2A5AB" font-size="16" font-weight="600" text-anchor="start">02</text>
+<text x="168" y="1885" fill="#FFFDF8" font-size="18" font-weight="600" text-anchor="start">确认状态</text>
+<text x="168" y="1907" fill="#D5DAD5" font-size="13" font-weight="400" text-anchor="start">核对用途、位置、状态</text>
+<rect x="96" y="1934" width="548" height="66" rx="8" fill="#2B3334" stroke="#515B59" stroke-width="1"/>
+<text x="114" y="1962" fill="#E2A5AB" font-size="16" font-weight="600" text-anchor="start">03</text>
+<text x="168" y="1961" fill="#FFFDF8" font-size="18" font-weight="600" text-anchor="start">安排时间</text>
+<text x="168" y="1983" fill="#D5DAD5" font-size="13" font-weight="400" text-anchor="start">系统检查预约冲突</text>
+<rect x="96" y="2010" width="548" height="66" rx="8" fill="#2B3334" stroke="#515B59" stroke-width="1"/>
+<text x="114" y="2038" fill="#E2A5AB" font-size="16" font-weight="600" text-anchor="start">04</text>
+<text x="168" y="2037" fill="#FFFDF8" font-size="18" font-weight="600" text-anchor="start">提交申请</text>
+<text x="168" y="2059" fill="#D5DAD5" font-size="13" font-weight="400" text-anchor="start">进入待审核列表</text>
+<rect x="96" y="2086" width="548" height="66" rx="8" fill="#2B3334" stroke="#515B59" stroke-width="1"/>
+<text x="114" y="2114" fill="#E2A5AB" font-size="16" font-weight="600" text-anchor="start">05</text>
+<text x="168" y="2113" fill="#FFFDF8" font-size="18" font-weight="600" text-anchor="start">教师审核</text>
+<text x="168" y="2135" fill="#D5DAD5" font-size="13" font-weight="400" text-anchor="start">在记录和通知中查看结果</text>
+<rect x="680" y="1782" width="664" height="370" rx="14" fill="#FFFDF8" stroke="none" stroke-width="1"/>
+<text x="704" y="1816" fill="#892E39" font-size="14" font-weight="600" text-anchor="start">流程示意 · 非实时操作</text>
+<text x="1319" y="1816" fill="#525D5B" font-size="14" font-weight="500" text-anchor="end">01 / 05</text>
+<rect x="704" y="1844" width="616" height="190" rx="10" fill="#EAE5DB" stroke="#C5C5BA" stroke-width="1"/>
+<text x="1012" y="1911" fill="#525D5B" font-size="19" font-weight="600" text-anchor="middle">DEVICE / CODE</text>
+<text x="1012" y="1957" fill="#1C2325" font-size="30" font-weight="700" text-anchor="middle">LF-XXXXXX</text>
+<text x="704" y="2072" fill="#1C2325" font-size="22" font-weight="700" text-anchor="start">找到所需设备</text>
+<text x="704" y="2104" fill="#525D5B" font-size="15" font-weight="400" text-anchor="start">扫描贴纸、输入编号，或在目录搜索。</text>
+<text x="96" y="2231" fill="#FFFDF8" font-size="16" font-weight="600" text-anchor="start">浏览设备目录 ↗</text>
+<text x="300" y="2231" fill="#FFFDF8" font-size="16" font-weight="600" text-anchor="start">进入学生工作台 ↗</text>
+<text x="96" y="2310" fill="#892E39" font-size="12" font-weight="600" text-anchor="start">05 / STORY</text>
+<text x="96" y="2357" fill="#1C2325" font-size="34" font-weight="700" text-anchor="start">实验的价值，从准备开始。</text>
+<rect x="96" y="2390" width="400" height="91" rx="10" fill="#FFFDF8" stroke="#C5C5BA" stroke-width="1"/>
+<text x="112" y="2423" fill="#1C2325" font-size="19" font-weight="600" text-anchor="start">查找更清晰</text>
+<text x="112" y="2453" fill="#525D5B" font-size="14" font-weight="400" text-anchor="start">设备位置与状态一目了然</text>
+<rect x="520" y="2390" width="400" height="91" rx="10" fill="#FFFDF8" stroke="#C5C5BA" stroke-width="1"/>
+<text x="536" y="2423" fill="#1C2325" font-size="19" font-weight="600" text-anchor="start">申请有记录</text>
+<text x="536" y="2453" fill="#525D5B" font-size="14" font-weight="400" text-anchor="start">提交后追踪审批结果</text>
+<rect x="944" y="2390" width="400" height="91" rx="10" fill="#FFFDF8" stroke="#C5C5BA" stroke-width="1"/>
+<text x="960" y="2423" fill="#1C2325" font-size="19" font-weight="600" text-anchor="start">管理有回应</text>
+<text x="960" y="2453" fill="#525D5B" font-size="14" font-weight="400" text-anchor="start">教师审核与处理报修</text>
+<rect x="0" y="2520" width="1440" height="325" rx="0" fill="#FFFDF8" stroke="none" stroke-width="1"/>
+<rect x="96" y="2550" width="602" height="242" rx="14" fill="#DADDD2" stroke="#A5ADA4" stroke-width="1"/>
+<line x1="108" y1="2562" x2="686" y2="2780" stroke="#B3B9AD" stroke-width="1"/>
+<line x1="686" y1="2562" x2="108" y2="2780" stroke="#B3B9AD" stroke-width="1"/>
+<rect x="262.0" y="2651.0" width="270" height="40" rx="5" fill="#FFFDF8" stroke="none" stroke-width="1"/>
+<text x="397.0" y="2677.0" fill="#525D5B" font-size="14" font-weight="600" text-anchor="middle">CAMPUS BUILDING PHOTO</text>
+<text x="96" y="2817" fill="#525D5B" font-size="12" font-weight="400" text-anchor="start">校园建筑 · Commons · 公共领域（作者待核实）</text>
+<text x="730" y="2569" fill="#892E39" font-size="12" font-weight="600" text-anchor="start">06 / CAMPUS CONTEXT</text>
+<text x="730" y="2618" fill="#1C2325" font-size="35" font-weight="700" text-anchor="start">明德至诚，博学远志。</text>
+<text x="730" y="2660" fill="#525D5B" font-size="16" font-weight="400" text-anchor="start">福州大学校训。以校园实验教学与设备共享为背景，</text>
+<text x="730" y="2685" fill="#525D5B" font-size="16" font-weight="400" text-anchor="start">展示学生申请和教师审核的协作流程。</text>
+<text x="730" y="2734" fill="#892E39" font-size="15" font-weight="600" text-anchor="start">查看福州大学校标校训 ↗</text>
+<text x="730" y="2770" fill="#525D5B" font-size="13" font-weight="400" text-anchor="start">独立演示项目，并非学校官方预约平台。</text>
+<text x="96" y="2880" fill="#892E39" font-size="12" font-weight="600" text-anchor="start">07 / ROLE ENTRY</text>
+<text x="96" y="2917" fill="#1C2325" font-size="28" font-weight="700" text-anchor="start">从这里开始下一次实验</text>
+<rect x="96" y="2933" width="612" height="135" rx="12" fill="#FFFDF8" stroke="#C5C5BA" stroke-width="1"/>
+<text x="114" y="2965" fill="#1C2325" font-size="20" font-weight="700" text-anchor="start">学生工作台</text>
+<text x="114" y="2992" fill="#525D5B" font-size="14" font-weight="400" text-anchor="start">查找设备、预约/取消、报修、通知</text>
+<rect x="114" y="3010" width="214" height="44" rx="8" fill="#892E39" stroke="none" stroke-width="1"/>
+<text x="221.0" y="3036.9" fill="#FFFFFF" font-size="14" font-weight="600" text-anchor="middle">进入学生工作台 ↗</text>
+<rect x="732" y="2933" width="612" height="135" rx="12" fill="#FFFDF8" stroke="#C5C5BA" stroke-width="1"/>
+<text x="750" y="2965" fill="#1C2325" font-size="20" font-weight="700" text-anchor="start">教师与实验室管理员</text>
+<text x="750" y="2992" fill="#525D5B" font-size="14" font-weight="400" text-anchor="start">审批、维修、设备管理、统计</text>
+<rect x="750" y="3010" width="214" height="44" rx="8" fill="#892E39" stroke="none" stroke-width="1"/>
+<text x="857.0" y="3036.9" fill="#FFFFFF" font-size="14" font-weight="600" text-anchor="middle">进入教师工作台 ↗</text>
+<rect x="0" y="3090" width="1440" height="100" rx="0" fill="#1C2325" stroke="none" stroke-width="1"/>
+<text x="96" y="3123" fill="#FFFDF8" font-size="18" font-weight="700" text-anchor="start">LabFlow · 独立演示项目</text>
+<text x="96" y="3156" fill="#D9DCD7" font-size="13" font-weight="400" text-anchor="start">非福州大学官方系统</text>
+<text x="720" y="3125" fill="#FFFDF8" font-size="14" font-weight="400" text-anchor="start">设备目录 / 扫码指南 / 学生工作台 / 教师工作台</text>
+<text x="720" y="3156" fill="#D9DCD7" font-size="13" font-weight="400" text-anchor="start">校园图片来源 · 校标校训 · 返回顶部 ↑</text>
+</svg>

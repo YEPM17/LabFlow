@@ -1,0 +1,43 @@
+flowchart TD
+  A[Showcase 首页] --> B{用户任务}
+  B -->|编号查询| C[输入 LF 编号]
+  C --> D{格式有效?}
+  D -->|否| E[就地错误 / 焦点保留]
+  E --> C
+  D -->|是| F[device.html?code=...]
+  B -->|目录| G[GET /api/public/devices]
+  G --> H{请求状态}
+  H -->|成功| I[搜索 / 筛选 / 真实设备卡]
+  H -->|初次失败| J[错误与重试]
+  H -->|刷新失败| K[保留上次数据 + 提示 + 重试]
+  J --> G
+  K --> G
+  I -->|空结果| L[清除筛选]
+  L --> I
+  I -->|详情| M[device.html?device=id]
+  I -->|二维码| N[GET /api/devices/:id/qr.svg]
+  O[手机扫描真实贴纸] --> M
+  N --> O
+  F --> P{设备存在?}
+  M --> P
+  P -->|否| Q[未找到设备 / 返回查询]
+  P -->|是| R[公开详情]
+  R --> S{维修中?}
+  S -->|是| T[不可预约 / 可查看]
+  S -->|否| U[点击预约这台设备]
+  U --> V{当前身份}
+  V -->|游客 401| W[登录 next=/student.html?device=id]
+  V -->|学生| X[student.html?device=id]
+  V -->|教师或管理员| Y[提示使用学生账号]
+  W -->|实际角色为学生| X
+  W -->|角色不匹配| Z[进入对应工作台 / 不提升权限]
+  X --> AA[选时段 / 服务端冲突检查]
+  AA --> AB[提交申请 / 待审核]
+  AB --> AC[教师审批通过或拒绝]
+  AC --> AD[学生记录与站内通知]
+  B -->|学生入口| AE[login.html?role=student]
+  B -->|教师入口| AF[login.html?role=teacher]
+  AE --> AG[学生工作台]
+  AF --> AH[教师工作台]
+  AG --> AI[预约取消 / 报修 / 通知]
+  AH --> AJ[审批 / 维修 / 设备管理 / 统计]

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="70mm" height="45mm" viewBox="0 0 70 45">
+  <rect width="70" height="45" fill="#ffffff"/>
+  <rect x="0" y="0" width="70" height="2.2" fill="#892e39"/>
+  <g transform="translate(4,5) scale(0.9333333333333333)">
+    <rect width="9" height="9" rx="1.7" fill="#892e39"/>
+    <path d="M2.3 2.3v5h2.5M5.9 2.3v5M5.9 2.3h2M5.9 4.9h1.7"
+          fill="none" stroke="#ffffff" stroke-width="0.95" stroke-linecap="square"/>
+  </g>
+  <text x="14.2" y="9.1" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="2.5" font-weight="700" fill="#892e39">LabFlow</text>
+  <text x="14.2" y="12.2" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="1.7" fill="#596360">实验室设备预约</text>
+  <text x="4" y="19.8" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="4.2" font-weight="700" fill="#1c2325">{{DEVICE_NAME}}</text>
+  <text x="4" y="23.8" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="2.2" fill="#596360">{{DEVICE_TYPE}}</text>
+  <text x="4" y="28.4" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="2.8" font-weight="700" letter-spacing="0.2" fill="#892e39">编号 {{DEVICE_CODE}}</text>
+  <text x="4" y="32.2" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="2.4" fill="#1c2325">{{ROOM}}</text>
+  <text x="4" y="38.8" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="2.4" font-weight="700" fill="#892e39">扫码查看 · 预约需登录</text>
+  <text x="4" y="42" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="1.8" fill="#596360">学生账号登录后可预约</text>
+  <g transform="translate(36,7)">
+    <rect width="31" height="31" fill="none" stroke="#c9c6bd" stroke-width="0.3" stroke-dasharray="1 1"/>
+    <text x="15.5" y="16.6" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="2.2" fill="#9a958b">QR</text>
+  </g>
+</svg>

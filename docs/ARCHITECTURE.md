@@ -2,7 +2,7 @@
 
 ## Runtime
 
-- Node.js 24 built-in HTTP server and `node:sqlite`; no third-party runtime dependencies.
+- Node.js 24 built-in HTTP server and `node:sqlite`; no npm dependencies. The device QR encoder is a single vendored MIT file (`src/vendor/qrcode.cjs`).
 - Same-origin static hosting for the existing frontend and `/api` JSON API.
 - SQLite database at `data/labflow.db`; uploaded repair photos at `data/uploads`.
 - A lightweight scheduler runs every 30 seconds to create 15-minute reservation reminders.

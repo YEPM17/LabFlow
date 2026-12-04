@@ -1,0 +1,6 @@
+﻿id,code,name,room,type,url,file
+1,LF-CVVWE8,数字示波器,实验楼 A201,电子测量,http://127.0.0.1:3000/device.html?device=1,sticker-01.svg
+2,LF-VS5CBG,直流稳压电源,实验楼 A201,电源设备,http://127.0.0.1:3000/device.html?device=2,sticker-02.svg
+3,LF-8AXFVQ,焊台,实验楼 B102,焊接设备,http://127.0.0.1:3000/device.html?device=3,sticker-03.svg
+4,LF-9SJCKH,信号发生器,实验楼 A203,信号源,http://127.0.0.1:3000/device.html?device=4,sticker-04.svg
+5,LF-ZXJMZ2,数字万用表,实验楼 B105,电子测量,http://127.0.0.1:3000/device.html?device=5,sticker-05.svg
