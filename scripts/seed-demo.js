@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { config } from "../src/config.js";
 import { closeDatabase, createDatabase, seedDatabase } from "../src/db.js";
 import { addDays, dateKey, timestampNow } from "../src/time.js";
@@ -7,17 +9,12 @@ import { mapUser } from "../src/services/users.js";
 import { createReservation, reviewReservation } from "../src/services/reservations.js";
 import { createRepair } from "../src/services/repairs.js";
 
-async function main() {
-  fs.mkdirSync(config.uploadDir, { recursive: true });
-  const db = createDatabase(config.dbPath);
-  await seedDatabase(db);
-
+export async function insertDemoData(db, config) {
   const reservationCount = db.prepare("SELECT COUNT(*) AS count FROM reservations").get().count;
   const repairCount = db.prepare("SELECT COUNT(*) AS count FROM repairs").get().count;
   if (reservationCount > 0 || repairCount > 0) {
     console.log("Demo data already exists; nothing was inserted.");
-    closeDatabase(db);
-    return;
+    return false;
   }
 
   const student = mapUser(db.prepare("SELECT * FROM users WHERE username = 'student'").get());
@@ -66,10 +63,23 @@ async function main() {
   console.log(`- approved reservation: ${tomorrow} 09:00-10:30`);
   console.log(`- pending reservation:  ${tomorrow} 14:00-16:00`);
   console.log("- pending repair report");
+  return true;
+}
+
+async function main() {
+  fs.mkdirSync(config.uploadDir, { recursive: true });
+  const db = createDatabase(config.dbPath);
+  await seedDatabase(db);
+  await insertDemoData(db, config);
   closeDatabase(db);
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+const invokedDirectly = process.argv[1]
+  && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+
+if (invokedDirectly) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
