@@ -23,6 +23,9 @@ export function registerNotificationRoutes(router) {
 
   router.post("/api/notifications/read-all", async (ctx) => {
     const changed = markAllNotificationsRead(ctx.db, ctx.user.id);
-    ctx.json(200, { changed, unreadCount: 0 });
+    ctx.json(200, {
+      changed,
+      unreadCount: countUnreadNotifications(ctx.db, ctx.user.id)
+    });
   }, { auth: true });
 }

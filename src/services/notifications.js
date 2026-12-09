@@ -62,8 +62,8 @@ export function countUnreadNotifications(db, userId) {
 
 export function markNotificationRead(db, userId, notificationId) {
   const result = db.prepare(`
-    UPDATE notifications SET read_at = COALESCE(read_at, ?)
-    WHERE id = ? AND user_id = ?
+    UPDATE notifications SET read_at = ?
+    WHERE id = ? AND user_id = ? AND read_at IS NULL
   `).run(timestampNow(), notificationId, userId);
   return result.changes > 0;
 }

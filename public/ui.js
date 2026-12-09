@@ -465,7 +465,7 @@ function setupNotifications(mountId = "notificationMount") {
     const path = item ? `/notifications/${encodeURIComponent(item.dataset.recordId)}/read` : "/notifications/read-all";
     try {
       const data = await api(path, { method: "POST" });
-      unreadCount = item ? data.unreadCount : 0;
+      unreadCount = typeof data?.unreadCount === "number" ? data.unreadCount : unreadCount;
       for (const entry of item ? [item] : list.querySelectorAll(".notification-item.unread")) entry.classList.remove("unread");
       list.workMarkup = undefined;
       if (!item) toggle.focus();
@@ -474,6 +474,7 @@ function setupNotifications(mountId = "notificationMount") {
     } finally {
       mutating = false;
       updateBadge();
+      if (!item) refresh();
     }
   }
 

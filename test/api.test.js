@@ -609,4 +609,76 @@ test("LabFlow API end-to-end", async (t) => {
     const me = await student.request("/api/auth/me");
     assert.equal(me.status, 401);
   });
+
+  await t.test("marking the same notification read twice stays idempotent", async () => {
+    const studentUser = server.db.prepare("SELECT id FROM users WHERE username = 'student'").get();
+    const fixtureId = "idempotent-check";
+    server.db.prepare(`
+      INSERT INTO notifications (id, user_id, type, title, body, related_type, related_id, read_at, created_at)
+      VALUES (?, ?, 'system', '幂等校验', '', NULL, NULL, NULL, '2026-12-10 09:00:00')
+    `).run(fixtureId, studentUser.id);
+
+    await student.login("student", "Student@2026");
+    const first = await student.request(`/api/notifications/${fixtureId}/read`, { method: "POST" });
+    assert.equal(first.status, 200);
+    assert.equal(first.data.changed, true);
+    const firstCount = first.data.unreadCount;
+
+    const second = await student.request(`/api/notifications/${fixtureId}/read`, { method: "POST" });
+    assert.equal(second.status, 200);
+    assert.equal(second.data.changed, false);
+    assert.equal(second.data.unreadCount, firstCount);
+
+    server.db.prepare("DELETE FROM notifications WHERE id = ?").run(fixtureId);
+  });
+
+  await t.test("read-all keeps the badge in sync with the server count", async () => {
+    const studentUser = server.db.prepare("SELECT id FROM users WHERE username = 'student'").get();
+    const fixtureIds = ["read-all-a", "read-all-b"];
+    for (const id of fixtureIds) {
+      server.db.prepare(`
+        INSERT INTO notifications (id, user_id, type, title, body, related_type, related_id, read_at, created_at)
+        VALUES (?, ?, 'system', '全部已读校验', '', NULL, NULL, NULL, '2026-12-10 10:00:00')
+      `).run(id, studentUser.id);
+    }
+
+    const marked = await student.request("/api/notifications/read-all", { method: "POST" });
+    assert.equal(marked.status, 200);
+    assert.ok(marked.data.changed >= fixtureIds.length);
+    assert.equal(marked.data.unreadCount, 0);
+
+    const list = await student.request("/api/notifications?limit=100");
+    assert.equal(list.status, 200);
+    assert.equal(list.data.unreadCount, 0);
+    assert.ok(list.data.items.every((item) => Boolean(item.readAt)));
+
+    for (const id of fixtureIds) {
+      server.db.prepare("DELETE FROM notifications WHERE id = ?").run(id);
+    }
+  });
+
+  await t.test("notifications are scoped to the signed-in account", async () => {
+    const teacherUser = server.db.prepare("SELECT id FROM users WHERE role = 'teacher' ORDER BY id LIMIT 1").get();
+    const fixtureId = "teacher-only-check";
+    server.db.prepare(`
+      INSERT INTO notifications (id, user_id, type, title, body, related_type, related_id, read_at, created_at)
+      VALUES (?, ?, 'system', '仅教师可见', '', NULL, NULL, NULL, '2026-12-10 11:00:00')
+    `).run(fixtureId, teacherUser.id);
+
+    await teacher.login("teacher", "Teacher@2026");
+    const teacherCount = (await teacher.request("/api/notifications?limit=100")).data.unreadCount;
+
+    const studentList = await student.request("/api/notifications?limit=100");
+    assert.equal(studentList.status, 200);
+    assert.ok(!studentList.data.items.some((item) => item.id === fixtureId));
+
+    const crossRead = await student.request(`/api/notifications/${fixtureId}/read`, { method: "POST" });
+    assert.equal(crossRead.status, 200);
+    assert.equal(crossRead.data.changed, false);
+
+    const afterCount = (await teacher.request("/api/notifications?limit=100")).data.unreadCount;
+    assert.equal(afterCount, teacherCount);
+
+    server.db.prepare("DELETE FROM notifications WHERE id = ?").run(fixtureId);
+  });
 });
